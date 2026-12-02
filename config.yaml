@@ -1,0 +1,61 @@
+# Günlük kupon sistemi ayarları
+
+timezone: Europe/Istanbul
+
+# API-Football lig ID'leri ve sezonları (sezon = sezonun başladığı yıl)
+leagues:
+  - {id: 203, name: "Süper Lig", season: 2026}
+  - {id: 204, name: "1. Lig", season: 2026}
+  - {id: 39,  name: "Premier Lig", season: 2026}
+  - {id: 40,  name: "Championship", season: 2026}
+  - {id: 140, name: "La Liga", season: 2026}
+  - {id: 135, name: "Serie A", season: 2026}
+  - {id: 78,  name: "Bundesliga", season: 2026}
+  - {id: 61,  name: "Ligue 1", season: 2026}
+  - {id: 88,  name: "Eredivisie", season: 2026}
+  - {id: 94,  name: "Portekiz Ligi", season: 2026}
+  - {id: 2,   name: "Şampiyonlar Ligi", season: 2026}
+  - {id: 3,   name: "Avrupa Ligi", season: 2026}
+  - {id: 848, name: "Konferans Ligi", season: 2026}
+
+api:
+  daily_request_budget: 95       # Ücretsiz plan 100/gün; 5 istek pay bırak
+  history_refresh_days: 3        # Lig sezon verisini kaç günde bir yenile
+  max_odds_pages: 8              # Günlük oran sayfası üst sınırı
+
+model:
+  time_decay_xi: 0.0019          # Dixon-Coles zaman ağırlığı (yarı ömür ~1 yıl)
+  min_matches_per_team: 5        # Bundan az maçı olan takımı modelleme
+  market_weight: 0.55            # Nihai olasılık = w*piyasa + (1-w)*model
+  injury_penalty_per_player: 0.03  # Eksik oyuncu başına hücum gücü düşüşü
+  injury_penalty_cap: 0.15
+
+markets: [1X2, OU25, BTTS]        # MS, 2.5 Alt/Üst, KG Var/Yok
+
+coupons:
+  banko:
+    picks: 3
+    min_odds: 1.25
+    max_odds: 1.75
+    min_prob: 0.62
+    min_edge: -0.02              # Banko'da hafif negatif değer kabul
+  orta:
+    picks: 4
+    min_odds: 1.50
+    max_odds: 2.30
+    min_prob: 0.48
+    min_edge: 0.0
+  value:
+    picks: 3
+    min_odds: 1.90
+    max_odds: 4.50
+    min_prob: 0.28
+    min_edge: 0.05
+
+commentary:
+  enabled: true
+  max_matches: 15                # Yorum taranacak maç sayısı (aday seçimler)
+  google_news_lang: tr
+  # Takip edilecek YouTube kanalları (channel_id). Videolarının altyazısı okunur.
+  youtube_channels: []
+  claude_model: claude-opus-5-5

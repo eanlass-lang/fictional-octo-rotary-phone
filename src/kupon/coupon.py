@@ -1,0 +1,68 @@
+"""Seçim adaylarından Banko / Orta / Value kuponları oluşturur."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from .analysis import Pick
+
+
+@dataclass
+class Coupon:
+    name: str
+    picks: list[Pick] = field(default_factory=list)
+
+    @property
+    def total_odds(self) -> float:
+        t = 1.0
+        for p in self.picks:
+            t *= p.odds
+        return round(t, 2)
+
+    @property
+    def hit_prob(self) -> float:
+        t = 1.0
+        for p in self.picks:
+            t *= p.prob
+        return round(t, 4)
+
+
+def _eligible(p: Pick, rule: dict, allowed_markets: set[str], sentiment: dict | None) -> bool:
+    if p.market not in allowed_markets:
+        return False
+    if not (rule["min_odds"] <= p.odds <= rule["max_odds"]):
+        return False
+    if p.prob < rule["min_prob"] or p.edge < rule["min_edge"]:
+        return False
+    if rule.get("require_model", True) and p.model_prob is None:
+        return False
+    # Yorumcular bu seçime açıkça karşıysa ele
+    if sentiment and sentiment.get(p.selection) == "karşı":
+        return False
+    return True
+
+
+def build_coupons(picks: list[Pick], cfg: dict, sentiments: dict | None = None) -> list[Coupon]:
+    """Her kupon için en iyi seçimleri al; bir maç sadece bir kuponda ve bir kez yer alır."""
+    sentiments = sentiments or {}
+    allowed = set(cfg["markets"])
+    used: set[int] = set()
+    coupons = []
+    # Önce value (en seçici), sonra banko, sonra orta
+    order = ["value", "banko", "orta"]
+    for name in order:
+        rule = cfg["coupons"][name]
+        cands = [p for p in picks if p.fixture_id not in used
+                 and _eligible(p, rule, allowed, sentiments.get(p.fixture_id))]
+        key = (lambda p: p.edge) if name == "value" else (lambda p: (p.prob, p.edge))
+        cands.sort(key=key, reverse=True)
+        chosen, seen = [], set()
+        for p in cands:
+            if p.fixture_id in seen:
+                continue
+            chosen.append(p)
+            seen.add(p.fixture_id)
+            if len(chosen) == rule["picks"]:
+                break
+        used |= seen
+        coupons.append(Coupon(name=name, picks=chosen))
+    return [c for n in ("banko", "orta", "value") for c in coupons if c.name == n]
