@@ -60,14 +60,34 @@ class Pick:
         return asdict(self)
 
 
-def devig(odds: dict[str, float]) -> dict[str, float]:
-    """Oranlardan bahis şirketi marjı arındırılmış (adil) olasılıklar."""
+def _power_k(inv: list[float]) -> float:
+    """sum(inv_i ** k) = 1 olacak k üssü (ikiye bölme ile; sum monoton azalan)."""
+    lo, hi = 0.2, 5.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if sum(x ** mid for x in inv) > 1:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def devig(odds: dict[str, float], method: str = "proportional") -> dict[str, float]:
+    """Oranlardan bahis şirketi marjı arındırılmış (adil) olasılıklar.
+
+    proportional: 1/oran'ı toplam ile böler (marjı her seçime orantılı dağıtır).
+    power: p_i = (1/oran_i)^k, sum = 1. Marjın daha büyük kısmını sürpriz (yüksek oranlı)
+    seçimlere yükler; favori-sürpriz yanlılığını düzeltir ve dev'de Brier'i iyileştirir.
+    """
     fair = {}
     for group in MARKET_GROUPS.values():
         if all(s in odds and odds[s] > 1 for s in group):
-            inv = {s: 1 / odds[s] for s in group}
-            total = sum(inv.values())
-            fair.update({s: p / total for s, p in inv.items()})
+            inv = [1 / odds[s] for s in group]
+            if method == "power":
+                k = _power_k(inv)
+                inv = [x ** k for x in inv]
+            total = sum(inv)
+            fair.update({s: p / total for s, p in zip(group, inv)})
     return fair
 
 
@@ -135,7 +155,7 @@ class Engine:
             fodds = odds.get(f.fixture_id)
             if not fodds:
                 continue
-            fair = devig(fodds)
+            fair = devig(fodds, mcfg.get("devig", "proportional"))
             miss = injuries.get(f.fixture_id, {})
             mh, ma = miss.get(f.home, []), miss.get(f.away, [])
             model_p, xg = {}, (None, None)

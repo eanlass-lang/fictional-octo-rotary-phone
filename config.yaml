@@ -28,7 +28,11 @@ model:
   time_decay_xi: 0.0019          # Dixon-Coles zaman ağırlığı (yarı ömür ~1 yıl)
   min_matches_per_team: 5        # Bundan az maçı olan takımı modelleme
   history_days: 730              # Modelde kullanılacak geçmiş (gün)
-  market_weight: 0.55            # Nihai olasılık = w*piyasa + (1-w)*model
+  # Nihai olasılık = w*piyasa + (1-w)*model. Dev ölçümü: modelin piyasadan sapması iki yarıda da
+  # bilgi taşımıyor (lojistik katsayısı negatif), Brier w arttıkça monoton iyileşiyor -> w=1.
+  # Model yine hesaplanır (xG, require_model filtresi); model iyileşirse w düşürülebilir.
+  market_weight: 1.0
+  devig: power                   # Marj arındırma: proportional | power (favori-sürpriz yanlılığı)
   injury_penalty_per_player: 0.03  # Eksik oyuncu başına hücum gücü düşüşü
   injury_penalty_cap: 0.15
 
@@ -39,20 +43,20 @@ coupons:
     picks: 3
     min_odds: 1.25
     max_odds: 1.75
-    min_prob: 0.62
-    min_edge: -0.02              # Banko'da hafif negatif değer kabul
+    min_prob: 0.68               # Kalibre olasılık eşiği (seçim kalitesi bununla süzülür)
+    min_edge: -0.10              # Piyasa ağırlıklı olasılıkta edge ~ -marj; sadece aşırı marjı ele
   orta:
     picks: 4
     min_odds: 1.50
     max_odds: 2.30
-    min_prob: 0.48
-    min_edge: 0.0
+    min_prob: 0.58
+    min_edge: -0.10
   value:
     picks: 3
     min_odds: 1.90
     max_odds: 4.50
-    min_prob: 0.28
-    min_edge: 0.05
+    min_prob: 0.48
+    min_edge: -0.10
 
 commentary:
   enabled: true
