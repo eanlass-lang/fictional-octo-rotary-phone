@@ -8,8 +8,8 @@ Her sabah günün maçlarını analiz eder, üç kupon hazırlar ve Telegram'a g
 1. **Sonuç kontrolü:** Dünkü kuponların sonuçları çekilir, tutma oranı ve ROI güncellenir (`data/history.json`).
 2. **Fikstür:** Takip edilen liglerdeki günün maçları alınır (`config.yaml` → `leagues`).
 3. **Oranlar, sakat ve cezalılar:** Bunlar API-Football'dan gelir. Oran olarak bahis şirketlerinin medyanı alınır ve marjı arındırılır.
-4. **Model:** Son iki sezonun sonuçlarıyla Dixon-Coles modeli kurulur. Eksik oyuncular takımın hücum gücünü düşürür.
-5. **Nihai olasılık:** `0.55 × piyasa + 0.45 × model`. Değer = olasılık × oran − 1.
+4. **Model:** Son iki sezonun sonuçlarıyla Dixon-Coles modeli kurulur (şut verisi varsa hedef: yarı gol, yarı isabetli şuttan türetilen psödo-xG). Eksik oyuncular takımın hücum gücünü düşürür.
+5. **Nihai olasılık:** logit ölçeğinde kalibre birleştirme: `s·logit(piyasa) + k·(logit(model) − logit(piyasa))`, pazar grubunda normalize (katsayılar `config.yaml` → `blend_coefs`). Değer = olasılık × oran − 1.
 6. **Yorumlar:** Aday maçlar için Google News haberleri ve isteğe bağlı YouTube altyazıları toplanır. Claude bunları özetler ve yorumcuların hangi tercihi desteklediğini ya da hangisine karşı çıktığını çıkarır. Yorumcuların açıkça karşı çıktığı seçim kupona girmez.
 7. **Kupon:** Her maç en fazla bir kuponda yer alır. Kriterler `config.yaml` → `coupons` altında.
 

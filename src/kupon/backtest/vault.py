@@ -43,6 +43,6 @@ class Vault:
             elif isinstance(e, ResultEvent):
                 if e.kickoff >= t:
                     raise LookaheadError(f"Başlamamış maçın sonucu görünür: {e.fixture_id}")
-                history.append(ResultIn(e.league, e.home, e.away, e.kickoff, e.hg, e.ag))
+                history.append(ResultIn(e.league, e.home, e.away, e.kickoff, e.hg, e.ag, e.shots))
                 finished.add(e.fixture_id)
         return Snapshot(t, fixtures, odds, tuple(history), frozenset(finished))

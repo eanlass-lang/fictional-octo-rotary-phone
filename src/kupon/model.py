@@ -18,6 +18,10 @@ class Match:
     hg: int
     ag: int
     days_ago: float
+    # Poisson hedefi: gol yerine golle şut-tabanlı beklenen golün karışımı verilebilir
+    # (None → gerçek gol). Dixon-Coles tau düzeltmesi her zaman gerçek skoru kullanır.
+    th: float | None = None
+    ta: float | None = None
 
 
 def _tau_and_grads(hg, ag, lh, la, rho):
@@ -55,7 +59,7 @@ class DixonColes:
 
     @classmethod
     def fit(cls, matches: list[Match], xi: float = 0.0019, min_matches: int = 5,
-            warm_start: "DixonColes | None" = None) -> "DixonColes":
+            warm_start: "DixonColes | None" = None, l2: float = L2) -> "DixonColes":
         counts: dict = {}
         for m in matches:
             counts[m.home] = counts.get(m.home, 0) + 1
@@ -71,9 +75,9 @@ class DixonColes:
         a = np.array([idx[m.away] for m in ms])
         hg = np.array([m.hg for m in ms])
         ag = np.array([m.ag for m in ms])
+        th = np.array([m.hg if m.th is None else m.th for m in ms], dtype=float)
+        ta = np.array([m.ag if m.ta is None else m.ta for m in ms], dtype=float)
         w = np.exp(-xi * np.array([m.days_ago for m in ms]))
-        lg_h = np.array([float(np.sum(np.log(np.arange(1, k + 1)))) for k in hg])
-        lg_a = np.array([float(np.sum(np.log(np.arange(1, k + 1)))) for k in ag])
 
         def f(params):
             raw_att, dfn = params[:n], params[n:2 * n]
@@ -84,16 +88,17 @@ class DixonColes:
             lh, la = np.exp(loglh), np.exp(logla)
             tau, t_lh, t_la, t_rho = _tau_and_grads(hg, ag, lh, la, rho)
             tau = np.clip(tau, 1e-10, None)
-            ll = np.log(tau) + hg * loglh - lh - lg_h + ag * logla - la - lg_a
-            obj = -(w * ll).sum() + L2 * (params[:2 * n] ** 2).sum()
+            # log(k!) sabit terimleri optimizasyonu etkilemediği için atlanır
+            ll = np.log(tau) + th * loglh - lh + ta * logla - la
+            obj = -(w * ll).sum() + l2 * (params[:2 * n] ** 2).sum()
 
-            g_lh = w * (hg - lh + lh * t_lh / tau)   # d ll / d log(lh)
-            g_la = w * (ag - la + la * t_la / tau)
+            g_lh = w * (th - lh + lh * t_lh / tau)   # d ll / d log(lh)
+            g_la = w * (ta - la + la * t_la / tau)
             g_att = np.bincount(h, g_lh, n) + np.bincount(a, g_la, n)
             g_att = g_att - g_att.mean()
             g_dfn = np.bincount(a, g_lh, n) + np.bincount(h, g_la, n)
             grad = np.concatenate([-g_att, -g_dfn, [-g_lh.sum(), -(w * t_rho / tau).sum()]])
-            grad[:2 * n] += 2 * L2 * params[:2 * n]
+            grad[:2 * n] += 2 * l2 * params[:2 * n]
             return obj, grad
 
         x0 = np.concatenate([np.zeros(2 * n), [0.25, -0.05]])

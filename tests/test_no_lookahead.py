@@ -83,7 +83,8 @@ def _poison(events, cutoff, seed=0):
     for e in events:
         if e.available_at >= cutoff:
             if isinstance(e, ResultEvent):
-                e = replace(e, hg=rnd.randint(0, 6), ag=rnd.randint(0, 6))
+                e = replace(e, hg=rnd.randint(0, 6), ag=rnd.randint(0, 6),
+                            shots=tuple(rnd.randint(0, 30) for _ in range(4)))
             elif isinstance(e, OddsEvent):
                 e = replace(e, odds=tuple((s, round(rnd.uniform(1.05, 15), 2)) for s, _ in e.odds))
         out.append(e)
@@ -112,3 +113,24 @@ def test_future_poisoning_does_not_change_decisions():
     k = times.index(cut)
     assert clean[:k + 1] == poisoned2[:k + 1]
     assert clean != poisoned2   # sonrası değişir: test gerçekten bir şeyi bozuyor
+
+
+@needs_data
+def test_shot_stats_are_poisoned_and_used():
+    """Şut istatistikleri de sonuçla aynı anda yayınlanır: sadece şutları bozmak, kesme anına
+    kadarki kararları değiştirmemeli, sonrasını değiştirmeli (yani model alanı gerçekten kullanıyor)."""
+    events, _ = load(DATA, ["T1", "E0"])
+    assert any(isinstance(e, ResultEvent) and e.shots for e in events)
+    start = datetime(2024, 10, 1, tzinfo=UTC)
+    end = datetime(2024, 11, 15, tzinfo=UTC)
+    batches = plan(events, CFG, start, end)
+    clean = run_backtest(CFG, Vault(events), batches)
+    times = list(batches)
+    cut = times[len(times) // 2]
+    rnd = random.Random(2)
+    bad = [replace(e, shots=tuple(rnd.randint(0, 30) for _ in range(4)))
+           if isinstance(e, ResultEvent) and e.available_at >= cut else e for e in events]
+    poisoned = run_backtest(CFG, Vault(bad), batches)
+    k = times.index(cut)
+    assert clean[:k + 1] == poisoned[:k + 1]
+    assert clean != poisoned

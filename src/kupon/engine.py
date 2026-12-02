@@ -6,6 +6,7 @@ yalnızca `as_of` parametresidir; böylece backtest'te ajana geleceği gösterme
 """
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 
@@ -34,6 +35,7 @@ class ResultIn:
     kickoff: datetime
     hg: int
     ag: int
+    shots: tuple | None = None   # (ev şut, dep şut, ev isabetli, dep isabetli); bilinmiyorsa None
 
 
 @dataclass
@@ -91,9 +93,67 @@ def devig(odds: dict[str, float], method: str = "proportional") -> dict[str, flo
     return fair
 
 
+def _logit(p: float) -> float:
+    p = min(max(p, 1e-4), 1 - 1e-4)
+    return math.log(p / (1 - p))
+
+
+def combine(fair: dict[str, float], model_p: dict[str, float], mcfg: dict) -> dict[str, float]:
+    """Piyasa ve model olasılıklarını birleştirir.
+
+    blend: "logit" (varsayılan) → her pazar grubunda
+        z = s * logit(piyasa) + k * (logit(model) - logit(piyasa)),  sonra grup içinde normalize.
+      s (market_slope): piyasa kalibrasyonu (s>1: marj arındırılmış oranlar favoriyi hafif hafife alıyor).
+      k (model_coef): modelin piyasadan sapmasına verilen ağırlık. Dev döneminde iki yarıda da
+      1X2 için NEGATİF çıktı: model piyasadan ayrıştığında piyasa haklı çıkıyor, hatta sonuç
+      piyasanın da ötesine gidiyor (piyasa, modelin bilmediği haberi eksik fiyatlıyor).
+    blend: "linear" → eski davranış: w*piyasa + (1-w)*model."""
+    if mcfg.get("blend", "linear") == "linear":
+        return {s: q if s not in model_p else w * q + (1 - w) * model_p[s] for s, q in fair.items()}
+    coefs = mcfg.get("blend_coefs", {})
+    out: dict[str, float] = {}
+    for group, sels in MARKET_GROUPS.items():
+        if not all(s in fair for s in sels):
+            continue
+        c = coefs.get(group, {})
+        slope, k = c.get("market_slope", 1.0), c.get("model_coef", 0.0)
+        use_model = all(s in model_p for s in sels)
+        e = {}
+        for s in sels:
+            z = slope * _logit(fair[s])
+            if use_model:
+                z += k * (_logit(model_p[s]) - _logit(fair[s]))
+            e[s] = 1 / (1 + math.exp(-z))
+        tot = sum(e.values())
+        out.update({s: v / tot for s, v in e.items()})
+    return out
+
+
 def injury_multiplier(missing: list[str], per_player: float, cap: float) -> float:
     weight = sum(0.5 if "(şüpheli)" in m else 1.0 for m in missing)
     return 1 - min(weight * per_player, cap)
+
+
+def _model_matches(rs: list[ResultIn], as_of: datetime, shots_weight: float) -> list[Match]:
+    """Sonuçları model maçlarına çevirir. Şut verisi olan maçlarda Poisson hedefi
+    (1-a)*gol + a*psödo-xG olur; psödo-xG = c * isabetli şut, c bu bileşenin geçmişinde
+    gol/isabetli-şut oranıdır (yalnızca verilen geçmişten). Şut verisi yoksa gerçek gol."""
+    c = None
+    if shots_weight > 0:
+        with_s = [r for r in rs if r.shots is not None]
+        sot = sum(r.shots[2] + r.shots[3] for r in with_s)
+        if len(with_s) >= 50 and sot > 0:
+            c = sum(r.hg + r.ag for r in with_s) / sot
+    out = []
+    for r in rs:
+        days = (as_of - r.kickoff).total_seconds() / 86400
+        if c is not None and r.shots is not None:
+            th = (1 - shots_weight) * r.hg + shots_weight * c * r.shots[2]
+            ta = (1 - shots_weight) * r.ag + shots_weight * c * r.shots[3]
+            out.append(Match(r.home, r.away, r.hg, r.ag, days, th, ta))
+        else:
+            out.append(Match(r.home, r.away, r.hg, r.ag, days))
+    return out
 
 
 def _components(results: list[ResultIn]) -> dict:
@@ -132,10 +192,9 @@ class Engine:
         for root in roots:
             rs = groups[root]
             key = frozenset(r.league for r in rs)
-            ms = [Match(r.home, r.away, r.hg, r.ag, (as_of - r.kickoff).total_seconds() / 86400)
-                  for r in rs]
+            ms = _model_matches(rs, as_of, mcfg.get("shots_weight", 0.0))
             model = DixonColes.fit(ms, xi=mcfg["time_decay_xi"], min_matches=mcfg["min_matches_per_team"],
-                                   warm_start=self._warm.get(key))
+                                   warm_start=self._warm.get(key), l2=mcfg.get("l2", 0.01))
             self._warm[key] = model
             for t in model.attack:
                 models[t] = model
@@ -149,7 +208,6 @@ class Engine:
         fixtures = [f for f in fixtures if f.kickoff > as_of]   # başlamış maça bahis yok
         needed = {t for f in fixtures for t in (f.home, f.away)}
         models = self.fit_models(as_of, history, needed)
-        w = mcfg["market_weight"]
         picks: list[Pick] = []
         for f in fixtures:
             fodds = odds.get(f.fixture_id)
@@ -168,17 +226,18 @@ class Engine:
                 )
                 model_p = market_probs(m.score_matrix(lh, la))
                 xg = (round(lh, 2), round(la, 2))
+            final = combine(fair, model_p, mcfg)
             for sel, o in fodds.items():
                 if sel not in fair:
                     continue
                 mp = model_p.get(sel)
-                prob = fair[sel] if mp is None else w * fair[sel] + (1 - w) * mp
+                prob = final[sel]
                 picks.append(Pick(
                     fixture_id=f.fixture_id, kickoff=f.kickoff.isoformat(), league=f.league,
                     home=f.home_name or str(f.home), away=f.away_name or str(f.away),
                     selection=sel, market=SEL_TO_MARKET[sel], odds=round(o, 2),
                     model_prob=None if mp is None else round(mp, 4), market_prob=round(fair[sel], 4),
-                    prob=round(prob, 4), edge=round(prob * o - 1, 4),
+                    prob=round(prob, 9), edge=round(prob * o - 1, 4),
                     xg_home=xg[0], xg_away=xg[1], missing_home=mh, missing_away=ma,
                 ))
         return picks
