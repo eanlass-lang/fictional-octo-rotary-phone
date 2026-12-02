@@ -6,3 +6,4 @@ data/cache/
 .pytest_cache/
 data/fd/
 reports/*.json
+.claude/
