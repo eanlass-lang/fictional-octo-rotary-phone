@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .backtest.data import LEAGUE_NAMES, LONDON, UTC, _odds
+from .backtest.data import LEAGUE_NAMES, LONDON, UTC, _odds, _shots
 from .engine import FixtureIn, ResultIn
 
 BASE = "https://www.football-data.co.uk"
@@ -80,7 +80,7 @@ def load_results(leagues: list[str], now: datetime) -> tuple[list[ResultIn], dic
                     continue
                 home, away = row["HomeTeam"].strip(), row["AwayTeam"].strip()
                 hg, ag = int(float(row["FTHG"])), int(float(row["FTAG"]))
-                history.append(ResultIn(LEAGUE_NAMES.get(code, code), home, away, k, hg, ag))
+                history.append(ResultIn(LEAGUE_NAMES.get(code, code), home, away, k, hg, ag, _shots(row)))
                 scores[fixture_id(code, k, home, away)] = (hg, ag)
     return history, scores
 

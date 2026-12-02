@@ -54,8 +54,8 @@ coupons:
     picks: 4
     min_odds: 1.50
     max_odds: 2.30
-    min_prob: 0.58
-    min_edge: -0.10
+    min_prob: 0.48
+    min_edge: 0.0
   value:
     picks: 3
     min_odds: 1.90
