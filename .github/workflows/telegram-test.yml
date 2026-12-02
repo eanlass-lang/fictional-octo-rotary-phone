@@ -14,8 +14,8 @@ jobs:
         run: |
           test -n "$TOKEN" || { echo "TELEGRAM_BOT_TOKEN secret'ı boş"; exit 1; }
           test -n "$CHAT"  || { echo "TELEGRAM_CHAT_ID secret'ı boş"; exit 1; }
-          curl -sS -f "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+          curl -sS "https://api.telegram.org/bot${TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${CHAT}" \
             --data-urlencode "text=✅ Kupon Asistanı bağlandı! Günlük kuponlar buraya gelecek." \
-            -o /tmp/r.json || { echo "Telegram isteği başarısız"; cat /tmp/r.json; exit 1; }
-          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('ok' if d.get('ok') else d)"
+            -o /tmp/r.json
+          python3 -c "import json,sys;d=json.load(open('/tmp/r.json'));print('ok' if d.get('ok') else d);sys.exit(0 if d.get('ok') else 1)"
