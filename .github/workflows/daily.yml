@@ -21,16 +21,17 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: API önbelleğini geri yükle
+      - name: Veri önbelleğini geri yükle
         uses: actions/cache@v4
         with:
-          path: data/cache
-          key: api-cache-${{ github.run_id }}
-          restore-keys: api-cache-
+          path: |
+            data/cache
+            data/fd_live
+          key: data-cache-${{ github.run_id }}
+          restore-keys: data-cache-
 
       - name: Kuponu üret ve gönder
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

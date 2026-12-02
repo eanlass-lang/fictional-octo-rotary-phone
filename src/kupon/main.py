@@ -3,36 +3,57 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import yaml
 
 from . import commentary, telegram, tracker
-from .analysis import analyse_day
-from .api_football import ApiFootball, BudgetExceeded
 from .coupon import build_coupons
+from .engine import Engine
+
+
+def run_fd(cfg: dict, day: str, now: datetime):
+    """Plan B: football-data.co.uk (anahtar gerekmez, backtest ile aynı veri)."""
+    from . import live_fd
+    leagues = cfg["backtest"]["leagues"]
+    print("Sonuçlar indiriliyor")
+    history, scores = live_fd.load_results(leagues, now)
+    tracker.settle_from_scores(scores)
+    print(f"  {len(history)} oynanmış maç")
+    fixtures, odds = live_fd.load_fixtures(leagues, day, cfg["timezone"], now)
+    print(f"{day}: {len(fixtures)} maç (oranlı)")
+    return Engine(cfg).generate_picks(now, fixtures, odds, history)
+
+
+def run_api(cfg: dict, day: str, now: datetime):
+    """API-Football (anahtar gerekir; sakat/cezalı verisi içerir)."""
+    from .analysis import analyse_day
+    from .api_football import ApiFootball, BudgetExceeded
+    api = ApiFootball(daily_budget=cfg["api"]["daily_request_budget"])
+    try:
+        tracker.settle(api)
+    except BudgetExceeded as e:
+        print(f"  ! {e}")
+    return analyse_day(api, cfg, day, as_of=now)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Günlük kupon üretici")
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--date", help="YYYY-AA-GG (varsayılan: bugün)")
+    ap.add_argument("--source", choices=["fd", "api"], default=None,
+                    help="Veri kaynağı (varsayılan: config.yaml → data_source)")
     ap.add_argument("--no-send", action="store_true", help="Telegram'a gönderme, sadece yazdır")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    day = args.date or datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
-    api = ApiFootball(daily_budget=cfg["api"]["daily_request_budget"])
+    now = datetime.now(timezone.utc)
+    day = args.date or now.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat()
+    source = args.source or cfg.get("data_source", "fd")
 
-    print("Önceki kuponlar kontrol ediliyor")
-    try:
-        tracker.settle(api)
-    except BudgetExceeded as e:
-        print(f"  ! {e}")
-
-    picks = analyse_day(api, cfg, day)
+    picks = run_fd(cfg, day, now) if source == "fd" else run_api(cfg, day, now)
     print(f"{len(picks)} seçim adayı")
 
     print("Yorumlar toplanıyor")
@@ -46,7 +67,8 @@ def main() -> None:
 
     out = Path("data/daily") / f"{day}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"day": day, "picks": [p.to_dict() for p in picks],
+    out.write_text(json.dumps({"day": day, "generated_at": now.isoformat(),
+                               "picks": [p.to_dict() for p in picks],
                                "commentary": {str(k): v for k, v in notes.items()}},
                               ensure_ascii=False, indent=1))
 
@@ -55,7 +77,6 @@ def main() -> None:
         print(msg)
     else:
         telegram.send(msg)
-    print(f"Kalan API isteği: {api.remaining()}")
 
 
 if __name__ == "__main__":

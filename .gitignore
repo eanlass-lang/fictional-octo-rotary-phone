@@ -7,3 +7,4 @@ data/cache/
 data/fd/
 reports/*.json
 .claude/
+data/fd_live/

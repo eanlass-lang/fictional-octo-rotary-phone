@@ -1,6 +1,7 @@
 # Günlük kupon sistemi ayarları
 
 timezone: Europe/Istanbul
+data_source: fd                  # fd = football-data.co.uk (anahtarsız), api = API-Football
 
 # API-Football lig ID'leri ve sezonları (sezon = sezonun başladığı yıl)
 leagues:

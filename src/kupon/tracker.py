@@ -38,6 +38,34 @@ def pick_won(sel: str, hg: int, ag: int) -> bool:
     }[sel]
 
 
+def settle_from_scores(scores: dict) -> None:
+    """football-data kaynağı: {fixture_id: (hg, ag)} ile bekleyen kuponları sonuçlandır."""
+    items = load()
+    for h in items:
+        if h["status"] != "bekliyor":
+            continue
+        for p in h["picks"]:
+            if p["result"] is None and p["fixture_id"] in scores:
+                hg, ag = scores[p["fixture_id"]]
+                p["score"] = f"{hg}-{ag}"
+                p["result"] = "kazandı" if pick_won(p["selection"], hg, ag) else "kaybetti"
+        _finalize(h)
+    save(items)
+
+
+def _finalize(h: dict) -> None:
+    res = [p["result"] for p in h["picks"]]
+    if "kaybetti" in res:
+        h["status"] = "kaybetti"
+    elif all(r is not None for r in res):
+        h["status"] = "kazandı"
+        odds = 1.0
+        for p in h["picks"]:
+            if p["result"] == "kazandı":
+                odds *= p["odds"]
+        h["settled_odds"] = round(odds, 2)
+
+
 def settle(api: ApiFootball) -> None:
     items = load()
     pending = {p["fixture_id"] for h in items if h["status"] == "bekliyor"
@@ -61,16 +89,7 @@ def settle(api: ApiFootball) -> None:
                 p["result"] = "kazandı" if pick_won(p["selection"], hg, ag) else "kaybetti"
             elif st in VOID:
                 p["result"] = "iptal"
-        res = [p["result"] for p in h["picks"]]
-        if "kaybetti" in res:
-            h["status"] = "kaybetti"
-        elif all(r is not None for r in res):
-            h["status"] = "kazandı"
-            odds = 1.0
-            for p in h["picks"]:
-                if p["result"] == "kazandı":
-                    odds *= p["odds"]
-            h["settled_odds"] = round(odds, 2)
+        _finalize(h)
     save(items)
 
 
