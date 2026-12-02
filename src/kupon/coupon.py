@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .analysis import Pick
+from .engine import Pick
 
 
 @dataclass

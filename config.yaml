@@ -26,6 +26,7 @@ api:
 model:
   time_decay_xi: 0.0019          # Dixon-Coles zaman ağırlığı (yarı ömür ~1 yıl)
   min_matches_per_team: 5        # Bundan az maçı olan takımı modelleme
+  history_days: 730              # Modelde kullanılacak geçmiş (gün)
   market_weight: 0.55            # Nihai olasılık = w*piyasa + (1-w)*model
   injury_penalty_per_player: 0.03  # Eksik oyuncu başına hücum gücü düşüşü
   injury_penalty_cap: 0.15
@@ -59,3 +60,11 @@ commentary:
   # Takip edilecek YouTube kanalları (channel_id). Videolarının altyazısı okunur.
   youtube_channels: []
   claude_model: claude-opus-5-5
+
+backtest:
+  leagues: [E0, E1, SP1, I1, D1, F1, N1, P1, T1]
+  decision_time_local: "09:17"   # Ajanın sabah çalışma saati (Türkiye)
+  min_minutes_before_kickoff: 15
+  # Geliştirme (ajanlar burada ayar yapar) ve kilitli test dönemi
+  dev:     {start: "2023-08-01", end: "2025-07-01"}
+  holdout: {start: "2025-07-01", end: "2026-12-02"}

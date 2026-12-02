@@ -100,12 +100,15 @@ class FakeApi:
         from datetime import datetime, timedelta, timezone
         now = datetime.now(timezone.utc)
         return [{"fixture": {"date": (now - timedelta(days=m.days_ago + 1)).isoformat(), "status": {"short": "FT"}},
+                 "league": {"name": "Süper Lig"},
                  "teams": {"home": {"id": m.home}, "away": {"id": m.away}},
                  "goals": {"home": m.hg, "away": m.ag}} for m in self.ms]
 
 
 def test_analyse_day_end_to_end():
-    picks = analyse_day(FakeApi(), CFG, "2026-12-02")
+    from datetime import datetime, timedelta, timezone
+    tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).date().isoformat()
+    picks = analyse_day(FakeApi(), CFG, tomorrow)
     sels = {p.selection: p for p in picks}
     assert set(sels) == {"1", "X", "2", "Ü2.5", "A2.5"}
     assert sels["1"].model_prob is not None and sels["1"].missing_home

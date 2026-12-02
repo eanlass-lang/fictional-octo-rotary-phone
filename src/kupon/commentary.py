@@ -9,7 +9,7 @@ from urllib.parse import quote_plus
 import anthropic
 import feedparser
 
-from .analysis import Pick
+from .engine import Pick
 
 SELECTIONS = ["1", "X", "2", "Ü2.5", "A2.5", "KG Var", "KG Yok"]
 

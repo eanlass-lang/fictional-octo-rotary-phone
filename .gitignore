@@ -4,3 +4,5 @@ __pycache__/
 data/cache/
 .venv/
 .pytest_cache/
+data/fd/
+reports/*.json

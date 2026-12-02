@@ -1,0 +1,164 @@
+"""Karar motoru: kupon ajanının beyni.
+
+Canlı sistem ve backtest AYNI fonksiyonu çağırır. Fonksiyon saf bir fonksiyondur:
+sadece kendisine verilen girdileri kullanır, saat/ağ/disk okumaz. "Şimdi" kavramı
+yalnızca `as_of` parametresidir; böylece backtest'te ajana geleceği göstermek imkânsızdır.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta
+
+from .model import DixonColes, Match, market_probs
+
+MARKET_GROUPS = {"1X2": ["1", "X", "2"], "OU25": ["Ü2.5", "A2.5"], "BTTS": ["KG Var", "KG Yok"]}
+SEL_TO_MARKET = {s: m for m, sels in MARKET_GROUPS.items() for s in sels}
+
+
+@dataclass(frozen=True)
+class FixtureIn:
+    fixture_id: object
+    kickoff: datetime
+    league: str
+    home: object          # takım kimliği (ID veya ad)
+    away: object
+    home_name: str = ""
+    away_name: str = ""
+
+
+@dataclass(frozen=True)
+class ResultIn:
+    league: str
+    home: object
+    away: object
+    kickoff: datetime
+    hg: int
+    ag: int
+
+
+@dataclass
+class Pick:
+    fixture_id: object
+    kickoff: str
+    league: str
+    home: str
+    away: str
+    selection: str
+    market: str
+    odds: float
+    model_prob: float | None
+    market_prob: float
+    prob: float
+    edge: float
+    xg_home: float | None = None
+    xg_away: float | None = None
+    missing_home: list[str] = field(default_factory=list)
+    missing_away: list[str] = field(default_factory=list)
+    commentary: str = ""
+
+    def to_dict(self):
+        return asdict(self)
+
+
+def devig(odds: dict[str, float]) -> dict[str, float]:
+    """Oranlardan bahis şirketi marjı arındırılmış (adil) olasılıklar."""
+    fair = {}
+    for group in MARKET_GROUPS.values():
+        if all(s in odds and odds[s] > 1 for s in group):
+            inv = {s: 1 / odds[s] for s in group}
+            total = sum(inv.values())
+            fair.update({s: p / total for s, p in inv.items()})
+    return fair
+
+
+def injury_multiplier(missing: list[str], per_player: float, cap: float) -> float:
+    weight = sum(0.5 if "(şüpheli)" in m else 1.0 for m in missing)
+    return 1 - min(weight * per_player, cap)
+
+
+def _components(results: list[ResultIn]) -> dict:
+    """Takımları maç ağına göre bağlı bileşenlere ayırır (lig + kupa bağlantıları)."""
+    parent: dict = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for r in results:
+        ra, rb = find(r.home), find(r.away)
+        if ra != rb:
+            parent[ra] = rb
+    return {t: find(t) for t in parent}
+
+
+class Engine:
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self._warm: dict = {}   # bileşen -> önceki model (sadece hız için başlangıç noktası)
+
+    def fit_models(self, as_of: datetime, history: list[ResultIn], needed_teams: set) -> dict:
+        mcfg = self.cfg["model"]
+        window = timedelta(days=mcfg.get("history_days", 730))
+        hist = [r for r in history if as_of - window <= r.kickoff and r.kickoff < as_of]
+        comp = _components(hist)
+        groups: dict = {}
+        for r in hist:
+            groups.setdefault(comp[r.home], []).append(r)
+        models = {}
+        roots = {comp[t] for t in needed_teams if t in comp}
+        for root in roots:
+            rs = groups[root]
+            key = frozenset(r.league for r in rs)
+            ms = [Match(r.home, r.away, r.hg, r.ag, (as_of - r.kickoff).total_seconds() / 86400)
+                  for r in rs]
+            model = DixonColes.fit(ms, xi=mcfg["time_decay_xi"], min_matches=mcfg["min_matches_per_team"],
+                                   warm_start=self._warm.get(key))
+            self._warm[key] = model
+            for t in model.attack:
+                models[t] = model
+        return models
+
+    def generate_picks(self, as_of: datetime, fixtures: list[FixtureIn],
+                       odds: dict[object, dict[str, float]], history: list[ResultIn],
+                       injuries: dict | None = None) -> list[Pick]:
+        mcfg = self.cfg["model"]
+        injuries = injuries or {}
+        fixtures = [f for f in fixtures if f.kickoff > as_of]   # başlamış maça bahis yok
+        needed = {t for f in fixtures for t in (f.home, f.away)}
+        models = self.fit_models(as_of, history, needed)
+        w = mcfg["market_weight"]
+        picks: list[Pick] = []
+        for f in fixtures:
+            fodds = odds.get(f.fixture_id)
+            if not fodds:
+                continue
+            fair = devig(fodds)
+            miss = injuries.get(f.fixture_id, {})
+            mh, ma = miss.get(f.home, []), miss.get(f.away, [])
+            model_p, xg = {}, (None, None)
+            m = models.get(f.home)
+            if m is not None and models.get(f.away) is m:
+                lh, la = m.expected_goals(
+                    f.home, f.away,
+                    home_att_mult=injury_multiplier(mh, mcfg["injury_penalty_per_player"], mcfg["injury_penalty_cap"]),
+                    away_att_mult=injury_multiplier(ma, mcfg["injury_penalty_per_player"], mcfg["injury_penalty_cap"]),
+                )
+                model_p = market_probs(m.score_matrix(lh, la))
+                xg = (round(lh, 2), round(la, 2))
+            for sel, o in fodds.items():
+                if sel not in fair:
+                    continue
+                mp = model_p.get(sel)
+                prob = fair[sel] if mp is None else w * fair[sel] + (1 - w) * mp
+                picks.append(Pick(
+                    fixture_id=f.fixture_id, kickoff=f.kickoff.isoformat(), league=f.league,
+                    home=f.home_name or str(f.home), away=f.away_name or str(f.away),
+                    selection=sel, market=SEL_TO_MARKET[sel], odds=round(o, 2),
+                    model_prob=None if mp is None else round(mp, 4), market_prob=round(fair[sel], 4),
+                    prob=round(prob, 4), edge=round(prob * o - 1, 4),
+                    xg_home=xg[0], xg_away=xg[1], missing_home=mh, missing_away=ma,
+                ))
+        return picks
