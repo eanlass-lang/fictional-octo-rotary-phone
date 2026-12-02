@@ -10,6 +10,7 @@ import pytest
 import yaml
 
 from kupon.backtest.data import FixtureEvent, OddsEvent, ResultEvent, load, odds_collected_at, UTC
+from kupon.backtest.corners_run import run_corners
 from kupon.backtest.run import plan, run_backtest
 from kupon.backtest.vault import LookaheadError, Vault
 from kupon.model import DixonColes, Match
@@ -59,7 +60,7 @@ def test_decision_code_has_no_clock_network_or_disk():
     """Karar kodu saati, ağı veya diski okuyamaz: zamanı sadece as_of'tan bilir."""
     forbidden = [r"\.now\(", r"\.today\(", r"time\.time", r"\bimport requests", r"\bopen\(",
                  r"read_text", r"os\.environ", r"urllib", r"feedparser", r"anthropic"]
-    for name in ("engine.py", "model.py", "coupon.py"):
+    for name in ("engine.py", "model.py", "coupon.py", "corners.py"):
         src = (ROOT / "src/kupon" / name).read_text(encoding="utf-8")
         for pat in forbidden:
             assert not re.search(pat, src), f"{name} içinde yasak erişim: {pat}"
@@ -84,7 +85,8 @@ def _poison(events, cutoff, seed=0):
         if e.available_at >= cutoff:
             if isinstance(e, ResultEvent):
                 e = replace(e, hg=rnd.randint(0, 6), ag=rnd.randint(0, 6),
-                            shots=tuple(rnd.randint(0, 30) for _ in range(4)))
+                            shots=tuple(rnd.randint(0, 30) for _ in range(4)),
+                            hc=rnd.randint(0, 15), ac=rnd.randint(0, 15))
             elif isinstance(e, OddsEvent):
                 e = replace(e, odds=tuple((s, round(rnd.uniform(1.05, 15), 2)) for s, _ in e.odds))
         out.append(e)
@@ -131,6 +133,24 @@ def test_shot_stats_are_poisoned_and_used():
     bad = [replace(e, shots=tuple(rnd.randint(0, 30) for _ in range(4)))
            if isinstance(e, ResultEvent) and e.available_at >= cut else e for e in events]
     poisoned = run_backtest(CFG, Vault(bad), batches)
+    k = times.index(cut)
+    assert clean[:k + 1] == poisoned[:k + 1]
+    assert clean != poisoned
+
+
+def test_future_poisoning_does_not_change_corner_predictions():
+    """Korner tahminleri (model + kıyaslar) için aynı altın test: sonuç/korner zehri geçmişe sızmamalı."""
+    events, _ = load(DATA, ["T1", "E0"])
+    assert any(isinstance(e, ResultEvent) and e.hc is not None for e in events)
+    start = datetime(2024, 10, 1, tzinfo=UTC)
+    end = datetime(2024, 11, 15, tzinfo=UTC)
+    batches = plan(events, CFG, start, end)
+    clean = run_corners(CFG, Vault(events), batches)[0]
+    assert clean and all(d["tahmin"] for d in clean)
+    assert clean == run_corners(CFG, Vault(_poison(events, end)), batches)[0]
+    times = list(batches)
+    cut = times[len(times) // 2]
+    poisoned = run_corners(CFG, Vault(_poison(events, cut, seed=1)), batches)[0]
     k = times.index(cut)
     assert clean[:k + 1] == poisoned[:k + 1]
     assert clean != poisoned

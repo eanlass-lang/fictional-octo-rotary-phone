@@ -57,6 +57,8 @@ class ResultEvent:
     hg: int
     ag: int
     shots: tuple | None = None   # (HS, AS, HST, AST): maç istatistiği, sonuçla AYNI anda bilinir
+    hc: int | None = None   # ev korner (sonuçla aynı damga: maç bitimi)
+    ac: int | None = None   # deplasman korner
 
 
 @dataclass(frozen=True)
@@ -66,6 +68,8 @@ class SealedOutcome:
     hg: int
     ag: int
     closing_odds: tuple
+    hc: int | None = None
+    ac: int | None = None
 
 
 def odds_collected_at(kickoff_utc: datetime) -> datetime:
@@ -118,6 +122,14 @@ def _shots(row) -> tuple | None:
         return None
 
 
+def _int(row, key):
+    v = row.get(key, "")
+    try:
+        return int(float(v)) if v not in ("", None) else None
+    except ValueError:
+        return None
+
+
 def load(data_dir: Path, leagues: list[str]):
     """CSV'leri okur → (görünür olaylar listesi, mühürlü sonuçlar sözlüğü)."""
     events, sealed = [], {}
@@ -145,8 +157,11 @@ def load(data_dir: Path, leagues: list[str]):
                 if pre and collected < kickoff:
                     events.append(OddsEvent(collected, fid, pre))
                 hg, ag = int(float(row["FTHG"])), int(float(row["FTAG"]))
+                hc, ac = _int(row, "HC"), _int(row, "AC")
+                if hc is None or ac is None:
+                    hc = ac = None
                 events.append(ResultEvent(kickoff + RESULT_DELAY, fid, league, kickoff, home, away, hg, ag,
-                                          _shots(row)))
-                sealed[fid] = SealedOutcome(fid, hg, ag, _odds(row, closing=True))
+                                          shots=_shots(row), hc=hc, ac=ac))
+                sealed[fid] = SealedOutcome(fid, hg, ag, _odds(row, closing=True), hc, ac)
     events.sort(key=lambda e: e.available_at)
     return events, sealed

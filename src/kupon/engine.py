@@ -36,6 +36,8 @@ class ResultIn:
     hg: int
     ag: int
     shots: tuple | None = None   # (ev şut, dep şut, ev isabetli, dep isabetli); bilinmiyorsa None
+    hc: int | None = None   # ev korner (opsiyonel; sadece korner modeli kullanır)
+    ac: int | None = None   # deplasman korner
 
 
 @dataclass

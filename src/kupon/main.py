@@ -24,7 +24,11 @@ def run_fd(cfg: dict, day: str, now: datetime):
     print(f"  {len(history)} oynanmış maç")
     fixtures, odds = live_fd.load_fixtures(leagues, day, cfg["timezone"], now)
     print(f"{day}: {len(fixtures)} maç (oranlı)")
-    return Engine(cfg).generate_picks(now, fixtures, odds, history)
+    corner_preds = []
+    if cfg.get("corners", {}).get("enabled", True):
+        from .corners import predict_corners
+        corner_preds = predict_corners(now, fixtures, history, cfg)
+    return Engine(cfg).generate_picks(now, fixtures, odds, history), corner_preds
 
 
 def run_api(cfg: dict, day: str, now: datetime):
@@ -36,7 +40,7 @@ def run_api(cfg: dict, day: str, now: datetime):
         tracker.settle(api)
     except BudgetExceeded as e:
         print(f"  ! {e}")
-    return analyse_day(api, cfg, day, as_of=now)
+    return analyse_day(api, cfg, day, as_of=now), []
 
 
 def main() -> None:
@@ -53,7 +57,7 @@ def main() -> None:
     day = args.date or now.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat()
     source = args.source or cfg.get("data_source", "fd")
 
-    picks = run_fd(cfg, day, now) if source == "fd" else run_api(cfg, day, now)
+    picks, corner_preds = run_fd(cfg, day, now) if source == "fd" else run_api(cfg, day, now)
     print(f"{len(picks)} seçim adayı")
 
     print("Yorumlar toplanıyor")
@@ -69,10 +73,12 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"day": day, "generated_at": now.isoformat(),
                                "picks": [p.to_dict() for p in picks],
+                               "corners": corner_preds,
                                "commentary": {str(k): v for k, v in notes.items()}},
                               ensure_ascii=False, indent=1))
 
-    msg = telegram.format_message(day, coupons, tracker.summary())
+    msg = telegram.format_message(day, coupons, tracker.summary(),
+                                  corners=corner_preds, kickoffs={p.fixture_id: p.kickoff for p in picks})
     if args.no_send:
         print(msg)
     else:

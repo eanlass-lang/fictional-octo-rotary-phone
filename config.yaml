@@ -41,6 +41,15 @@ model:
   injury_penalty_per_player: 0.03  # Eksik oyuncu başına hücum gücü düşüşü
   injury_penalty_cap: 0.15
 
+# Korner tahmini (src/kupon/corners.py; oran verisi yok → sadece olasılık/adil oran)
+corners:
+  enabled: true                  # Telegram mesajına korner tahminleri ekle
+  time_decay_xi: 0.0019          # zaman ağırlığı (yarı ömür ~1 yıl)
+  l2: 20.0                       # ev/dep korner modeli takım etkisi büzmesi
+  l2_total: 50.0                 # toplam korner modeli için daha güçlü büzme
+  history_days: 730
+  max_alpha: 1.0                 # negatif binom α üst sınırı (0 → Poisson)
+
 markets: [1X2, OU25, BTTS]        # MS, 2.5 Alt/Üst, KG Var/Yok
 
 coupons:
