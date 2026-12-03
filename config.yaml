@@ -57,7 +57,16 @@ corners:
 telegram:
   channels: [-1005720108386]     # Kuponcum
 
+# Backtest sonucu (2023-2026): kombine kuponlar zararda; tekli oynamak ve sadece
+# Süper Lig + Bundesliga'ya odaklanmak iki dönemde de kârdaydı (~+%8 tekli ROI).
+strategy:
+  focus_leagues: [Süper Lig, Bundesliga]
+  value_double: true             # value kuponundan en değerli 2 seçimle ikili
+
 markets: [1X2, OU25, BTTS]        # MS, 2.5 Alt/Üst, KG Var/Yok
+# Asya handikabı (AH) kodda hazır ama kuponlara KAPALI: dev testinde (2023-25) model ağırlığı
+# ±0.3 ile AH tekli ROI -%3, kuponlar kötüleşti; 0 ile robot AH'de hiç değer bulamıyor.
+# Açmak için listeye AH ekle ve blend_coefs'e AH: {market_slope: 1.0, model_coef: ...} yaz.
 
 coupons:
   banko:

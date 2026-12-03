@@ -10,7 +10,8 @@ import requests
 
 from .coupon import Coupon, best_corner_pick
 
-TITLES = {"banko": "🟢 BANKO", "orta": "🟡 ORTA", "value": "🔴 VALUE / SÜRPRİZ"}
+TITLES = {"odak": "⭐ ODAK TEKLİLER (Süper Lig + Bundesliga)", "value": "🔴 VALUE TEKLİLER",
+          "ikili": "🎯 VALUE İKİLİ", "banko": "🟢 BANKO (kombine)", "orta": "🟡 ORTA (kombine)"}
 
 
 LOCAL_TZ = ZoneInfo("Europe/Istanbul")   # Türkiye ve Moskova saati (UTC+3)
@@ -64,22 +65,48 @@ def format_corner_message(day: str, picks: list[dict], corners: list[dict],
     return "\n".join(lines)
 
 
+def sel_label(sel: str, home: str = "", away: str = "") -> str:
+    if sel.startswith("AH"):
+        side, line = sel.split()
+        return f"Asya {'Ev' if side == 'AH1' else 'Dep'} {line}"
+    return {"1": "MS 1", "X": "MS X", "2": "MS 2"}.get(sel, sel)
+
+
+ORDER = ("odak", "value", "ikili", "banko", "orta")
+NOTES = {
+    "odak": "Testte en iyi sonuç (~+%8): her birini AYRI (tekli) oyna.",
+    "value": "Her birini ayrı (tekli) oyna.",
+    "ikili": "Value kuponunun en değerli iki seçimi.",
+    "banko": "Eğlencelik: kombineler testte zararda, küçük oyna.",
+    "orta": "Eğlencelik: kombineler testte zararda, küçük oyna.",
+}
+
+
 def format_message(day: str, coupons: list[Coupon], record: str = "") -> str:
     e = html.escape
     lines = [f"<b>⚽ Günün Kuponları – {day}</b>"]
     if record:
         lines.append(f"<i>{e(record)}</i>")
-    for c in coupons:
+    by = {c.name: c for c in coupons}
+    for name in ORDER:
+        c = by.get(name)
+        if c is None:
+            continue
         lines.append("")
         if not c.picks:
-            lines.append(f"<b>{TITLES[c.name]}</b>: bugün kriterlere uyan maç yok")
+            lines.append(f"<b>{TITLES[name]}</b>: bugün kriterlere uyan maç yok")
             continue
-        lines.append(f"<b>{TITLES[c.name]}</b> — toplam oran <b>{c.total_odds}</b> "
-                     f"(tutma ihtimali ~%{c.hit_prob * 100:.0f})")
+        if name in ("odak", "value"):
+            lines.append(f"<b>{TITLES[name]}</b>")
+        else:
+            lines.append(f"<b>{TITLES[name]}</b> — toplam oran <b>{c.total_odds}</b> "
+                         f"(tutma ihtimali ~%{c.hit_prob * 100:.0f})")
+        lines.append(f"<i>{NOTES[name]}</i>")
         for p in c.picks:
             lines.append(f"• {_time(p.kickoff)} {e(p.home)} – {e(p.away)} "
                          f"<i>({e(p.league)})</i>")
-            info = f"   ➜ <b>{e(p.selection)}</b> @ {p.odds}  | olasılık %{p.prob * 100:.0f}, değer {p.edge * 100:+.0f}%"
+            info = (f"   ➜ <b>{e(sel_label(p.selection))}</b> @ {p.odds} (en az {1 / p.prob:.2f}) "
+                    f"| olasılık %{p.prob * 100:.0f}, değer {p.edge * 100:+.0f}%")
             if p.xg_home is not None:
                 info += f" | xG {p.xg_home}-{p.xg_away}"
             lines.append(info)
@@ -89,8 +116,63 @@ def format_message(day: str, coupons: list[Coupon], record: str = "") -> str:
             if p.commentary:
                 lines.append(f"   💬 {e(p.commentary)}")
     lines.append("")
-    lines.append("<i>Oranlar uluslararası piyasa medyanıdır; İddaa oranını ve MBS'yi kontrol et. "
-                 "Sorumlu oyna.</i>")
+    lines.append("<i>\"En az\" oranın altındaysa o maçı oynama. Oranlar piyasa ortalaması; "
+                 "birkaç sitede bakıp en yüksek oranı al. Sorumlu oyna.</i>")
+    return "\n".join(lines)
+
+
+ICON = {"kazandı": "✅", "kaybetti": "❌", "iade": "↩️", "yarım kazandı": "🟢", "yarım kaybetti": "🟠",
+        "iptal": "⛔", None: "⏳"}
+TITLES_PLAIN = {"odak": "⭐ ODAK TEKLİLER", "value": "🔴 VALUE TEKLİLER", "ikili": "🎯 VALUE İKİLİ",
+                "banko": "🟢 BANKO", "orta": "🟡 ORTA", "korner": "🚩 KORNER"}
+
+
+def format_results(items: list[dict]) -> str:
+    """Sonuçlanan kuponlar: tuttu mu, maç maç skorlar."""
+    e = html.escape
+    lines = ["<b>📊 Kupon Sonuçları</b>"]
+    for h in items:
+        lines.append("")
+        title = TITLES_PLAIN.get(h["coupon"], h["coupon"])
+        if h["coupon"] in ("odak", "value"):
+            done = [p for p in h["picks"] if p["result"] not in (None, "iptal")]
+            back = sum(p.get("return", p["odds"] if p["result"] == "kazandı" else 0) for p in done)
+            w = sum(p["result"] in ("kazandı", "yarım kazandı") for p in done)
+            lines.append(f"<b>{title}</b> ({h['day']}): {w}/{len(done)} tuttu, "
+                         f"kâr <b>{back - len(done):+.2f}</b> birim")
+        else:
+            st = h["status"]
+            head = {"kazandı": "TUTTU ✅", "kaybetti": "TUTMADI ❌", "kısmi kayıp": "kısmen kaybetti 🟠",
+                    "iade": "iade ↩️"}.get(st, st)
+            odds = f" — oran {h.get('settled_odds', h['total_odds'])}" if st == "kazandı" else ""
+            lines.append(f"<b>{title}</b> ({h['day']}) {head}{odds}")
+        for p in h["picks"]:
+            score = p.get("corners") and f"korner {p['corners']}" or p.get("score", "")
+            lines.append(f"{ICON.get(p['result'], '⏳')} {e(p['home'])} – {e(p['away'])} {e(score)} · "
+                         f"{e(sel_label(p['selection']))} @ {p['odds']}")
+    return "\n".join(lines)
+
+
+def format_preview(blocks: list[dict]) -> str:
+    """Maç önü: kadro açıklandı, düzenli oyunculardan eksikler, son haber başlıkları."""
+    e = html.escape
+    lines = ["<b>📋 Maç Önü Bilgileri</b>"]
+    for b in blocks:
+        lines.append("")
+        lines.append(f"<b>{_time(b['kickoff'])} {e(b['home'])} – {e(b['away'])}</b>")
+        for sel in b["selections"]:
+            lines.append(f"   🎯 Seçimimiz: {e(sel)}")
+        if b.get("lineups"):
+            lines.append("   ✅ İlk 11'ler açıklandı")
+        else:
+            lines.append("   ⏳ İlk 11'ler henüz açıklanmadı")
+        for team, names in b.get("missing", {}).items():
+            if names:
+                lines.append(f"   🚑 {e(team)}: düzenli oynayıp bugün ilk 11'de yok → {e(', '.join(names[:6]))}")
+        for t in b.get("news", []):
+            lines.append(f"   📰 {e(t)}")
+    lines.append("")
+    lines.append("<i>Önemli bir oyuncu eksikse seçimi tekrar düşün.</i>")
     return "\n".join(lines)
 
 

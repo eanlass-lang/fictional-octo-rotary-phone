@@ -1,15 +1,20 @@
-"""Kupon geçmişini kaydeder, sonuçları kontrol eder, tutma oranı ve ROI hesaplar."""
+"""Kupon geçmişini kaydeder, sonuçları kontrol eder, tutma oranı, ROI ve oran düşüşünü (CLV) hesaplar."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
+from . import asian
 from .api_football import ApiFootball
 from .coupon import Coupon
 
 HISTORY = Path("data/history.json")
 FINISHED = {"FT", "AET", "PEN"}
 VOID = {"PST", "CANC", "ABD", "AWD", "WO"}
+FINAL = ("kazandı", "kaybetti", "kısmi kayıp", "iade")
+SINGLES = ("odak", "value")          # tekli oynanan gruplar: kâr seçim başına hesaplanır
+NAMES = {"odak": "⭐ odak tekli", "value": "value tekli", "ikili": "value ikili",
+         "banko": "banko", "orta": "orta", "korner": "korner"}
 
 
 def load() -> list[dict]:
@@ -55,39 +60,80 @@ def pick_won(sel: str, hg: int, ag: int) -> bool:
     }[sel]
 
 
-def settle_from_scores(scores: dict) -> None:
-    """football-data kaynağı: {fixture_id: (hg, ag, hc, ac)} ile bekleyen kuponları sonuçlandır."""
+def pick_return(sel: str, hg: int, ag: int, odds: float) -> float:
+    """1 birimlik bahsin geri dönüşü (Asya handikabında yarım/iade olabilir)."""
+    if asian.is_ah(sel):
+        return asian.side_return(sel, hg, ag, odds)
+    return odds if pick_won(sel, hg, ag) else 0.0
+
+
+def _settle_pick(p: dict, hg: int, ag: int) -> None:
+    ret = pick_return(p["selection"], hg, ag, p["odds"])
+    p["return"] = round(ret, 4)
+    p["result"] = asian.label(ret, p["odds"])
+
+
+def _ret(p: dict) -> float | None:
+    if p.get("result") in (None, "iptal"):
+        return None
+    if "return" in p:
+        return p["return"]
+    return p["odds"] if p["result"] == "kazandı" else 0.0
+
+
+def settle_from_scores(scores: dict) -> list[tuple]:
+    """{fixture_id: (hg, ag[, hc, ac[, kapanış_oranları]])} ile bekleyen kuponları sonuçlandır.
+    ("iptal",) → ertelendi/iptal. Yeni biten kuponların (gün, kupon) listesini döner."""
     items = load()
+    finished = []
     for h in items:
-        if h["status"] != "bekliyor":
-            continue
+        was = h["status"]
         for p in h["picks"]:
-            if p["result"] is None and p["fixture_id"] in scores:
-                hg, ag, hc, ac = (tuple(scores[p["fixture_id"]]) + (None, None))[:4]
-                p["score"] = f"{hg}-{ag}"
-                if h["coupon"] == "korner":
-                    if hc is None or ac is None:
-                        p["result"] = "iptal"      # korner verisi yayınlanmadı
-                        continue
-                    p["corners"] = f"{hc}-{ac}"
-                    p["result"] = "kazandı" if corner_pick_won(p, hc, ac) else "kaybetti"
-                else:
-                    p["result"] = "kazandı" if pick_won(p["selection"], hg, ag) else "kaybetti"
-        _finalize(h)
+            s = scores.get(p["fixture_id"])
+            if s is None:
+                continue
+            if s[0] == "iptal":
+                if p["result"] is None:
+                    p["result"] = "iptal"
+                continue
+            hg, ag, hc, ac, close = (tuple(s) + (None, None, None))[:5]
+            if close and "closing_odds" not in p and p["selection"] in close:
+                p["closing_odds"] = close[p["selection"]]        # oran maç başına kadar düştü mü?
+            if p["result"] is not None:
+                continue
+            p["score"] = f"{hg}-{ag}"
+            if h["coupon"] == "korner":
+                if hc is None or ac is None:
+                    continue                    # korner verisi henüz yok; sonra tekrar denenir
+                p["corners"] = f"{hc}-{ac}"
+                p["result"] = "kazandı" if corner_pick_won(p, hc, ac) else "kaybetti"
+                p["return"] = p["odds"] if p["result"] == "kazandı" else 0.0
+            else:
+                _settle_pick(p, hg, ag)
+        if h["status"] == "bekliyor":
+            _finalize(h)
+        if was == "bekliyor" and h["status"] != "bekliyor":
+            finished.append((h["day"], h["coupon"]))
     save(items)
+    return finished
 
 
 def _finalize(h: dict) -> None:
     res = [p["result"] for p in h["picks"]]
-    if "kaybetti" in res:
+    if h["coupon"] not in SINGLES and "kaybetti" in res:
         h["status"] = "kaybetti"
     elif all(r is not None for r in res):
-        h["status"] = "kazandı"
+        rets = [r for r in (_ret(p) for p in h["picks"]) if r is not None]
+        if h["coupon"] in SINGLES:           # tekliler: her seçime 1 birim
+            back = sum(rets)
+            h["settled_return"] = round(back, 2)
+            h["status"] = "kazandı" if back > len(rets) else ("kaybetti" if back < len(rets) else "iade")
+            return
         odds = 1.0
-        for p in h["picks"]:
-            if p["result"] == "kazandı":
-                odds *= p["odds"]
+        for r in rets:
+            odds *= r
         h["settled_odds"] = round(odds, 2)
+        h["status"] = "kazandı" if odds >= 1 else "kısmi kayıp"
 
 
 def settle(api: ApiFootball) -> None:
@@ -110,33 +156,44 @@ def settle(api: ApiFootball) -> None:
                 ft = f["score"]["fulltime"]
                 hg, ag = ft["home"], ft["away"]
                 p["score"] = f"{hg}-{ag}"
-                p["result"] = "kazandı" if pick_won(p["selection"], hg, ag) else "kaybetti"
+                _settle_pick(p, hg, ag)
             elif st in VOID:
                 p["result"] = "iptal"
         _finalize(h)
     save(items)
 
 
-def summary(last_n_days: int = 30, coupons: tuple = ("banko", "orta", "value")) -> str:
-    """Son günlerin tutma oranı. Korner kuponu sadece adil oranla izlendiği için ROI'siz."""
+def summary(last_n_days: int = 30, coupons: tuple = ("odak", "value", "ikili", "banko", "orta")) -> str:
+    """Son günlerin sonuçları. Tekli gruplar seçim başına 1 birim; kombineler kupon başına 1 birim.
+    Korner kuponu sadece adil oranla izlendiği için ROI'siz."""
     items = load()
     days = sorted({h["day"] for h in items})[-last_n_days:]
-    done = [h for h in items if h["day"] in days and h["coupon"] in coupons
-            and h["status"] in ("kazandı", "kaybetti")]
-    if not done:
-        return ""
-    won = [h for h in done if h["status"] == "kazandı"]
+    items = [h for h in items if h["day"] in days and h["coupon"] in coupons]
     if coupons == ("korner",):
+        done = [h for h in items if h["status"] in FINAL]
+        if not done:
+            return ""
+        won = sum(h["status"] == "kazandı" for h in done)
         picks = [p for h in done for p in h["picks"] if p["result"] in ("kazandı", "kaybetti")]
         pw = sum(p["result"] == "kazandı" for p in picks)
-        return (f"Son {len(days)} gün: {len(won)}/{len(done)} korner kuponu tuttu · "
+        return (f"Son {len(days)} gün: {won}/{len(done)} korner kuponu tuttu · "
                 f"tek tek seçimler {pw}/{len(picks)}")
-    profit = sum(h.get("settled_odds", h["total_odds"]) for h in won) - len(done)
-    parts = [f"Son {len(days)} gün: {len(won)}/{len(done)} kupon tuttu, ROI %{profit / len(done) * 100:+.0f}"]
+    parts = []
     for name in coupons:
-        sub = [h for h in done if h["coupon"] == name]
-        if sub:
-            w = [h for h in sub if h["status"] == "kazandı"]
-            pr = sum(h.get("settled_odds", h["total_odds"]) for h in w) - len(sub)
-            parts.append(f"{name} {len(w)}/{len(sub)} (%{pr / len(sub) * 100:+.0f})")
-    return " · ".join(parts)
+        sub = [h for h in items if h["coupon"] == name]
+        if name in SINGLES:
+            rets = [r for h in sub for r in (_ret(p) for p in h["picks"]) if r is not None]
+            if rets:
+                parts.append(f"{NAMES[name]} {sum(r > 1 for r in rets)}/{len(rets)} "
+                             f"(%{(sum(rets) - len(rets)) / len(rets) * 100:+.0f})")
+        else:
+            done = [h for h in sub if h["status"] in FINAL]
+            if done:
+                w = sum(h["status"] == "kazandı" for h in done)
+                pr = sum(h.get("settled_odds", 0.0) for h in done if h["status"] != "kaybetti") - len(done)
+                parts.append(f"{NAMES[name]} {w}/{len(done)} (%{pr / len(done) * 100:+.0f})")
+    clv = [p for h in items for p in h["picks"] if p.get("closing_odds")]
+    if clv:
+        drop = sum(p["closing_odds"] < p["odds"] for p in clv)
+        parts.append(f"oran düşen seçim %{drop / len(clv) * 100:.0f}")
+    return (f"Son {len(days)} gün: " + " · ".join(parts)) if parts else ""

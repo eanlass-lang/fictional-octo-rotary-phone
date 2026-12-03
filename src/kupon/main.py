@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from . import commentary, telegram, tracker
-from .coupon import build_corner_coupon, build_coupons
+from .coupon import build_corner_coupon, build_coupons, build_focus_singles, build_value_double
 from .engine import Engine
 
 
@@ -66,11 +66,18 @@ def main() -> None:
         if p.fixture_id in notes:
             p.commentary = notes[p.fixture_id]["summary"]
 
-    coupons = build_coupons(picks, cfg, {fid: n["stances"] for fid, n in notes.items()})
+    stances = {fid: n["stances"] for fid, n in notes.items()}
+    coupons = build_coupons(picks, cfg, stances)
+    extra = [build_focus_singles(picks, cfg, stances)]
+    if cfg.get("strategy", {}).get("value_double", True):
+        extra.append(build_value_double(coupons))
+    coupons = extra + coupons
     tracker.record(day, coupons)
     corner_cfg = cfg.get("corners", {})
     corner_picks = build_corner_coupon(corner_preds, corner_cfg.get("coupon_picks", 3),
                                        corner_cfg.get("coupon_min_prob", 0.65)) if corner_preds else []
+    kick = {p.fixture_id: p.kickoff for p in picks}
+    corner_picks = [c | {"kickoff": kick.get(c["fixture_id"], "")} for c in corner_picks]
     tracker.record_corners(day, corner_picks)
 
     out = Path("data/daily") / f"{day}.json"

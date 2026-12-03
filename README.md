@@ -1,7 +1,22 @@
 # Günlük Kupon Sistemi
 
-Her sabah günün maçlarını analiz eder, üç kupon hazırlar ve Telegram'a gönderir:
-🟢 Banko · 🟡 Orta · 🔴 Value/Sürpriz.
+Her sabah 09:17'de günün maçlarını analiz eder ve Telegram'a iki mesaj gönderir:
+
+- **⚽ Maç kuponları:** ⭐ Odak tekliler (Süper Lig + Bundesliga) · 🔴 Value tekliler · 🎯 Value ikili ·
+  🟢 Banko / 🟡 Orta kombine (eğlencelik). Her seçimde "en az" oran: altındaysa oynama.
+- **🚩 Korner kuponu:** %65 üstü en güvenli 3 korner seçimi + maç maç beklenen kornerler.
+
+Gün içinde (yarım saatte bir, `kupon.intraday`):
+
+- **📋 Maç önü:** kupon maçlarında ilk 11 açıklandı mı, düzenli oynayıp bugün ilk 11'de olmayanlar
+  (ESPN), son haber başlıkları (Google News).
+- **📊 Sonuçlar:** maç bitince skor ve korner ESPN'den alınır, kuponların tutup tutmadığı paylaşılır.
+- **Oran düşüşü (CLV):** ertesi sabah kapanış oranları kaydedilir; özet satırında "oran düşen seçim %"
+  görünür. %50'nin üstü robotun piyasadan önce doğru tarafı bulduğunu gösterir.
+
+Strateji backtest'e dayanır (geleceği görmeyen kasa, `src/kupon/backtest`): kombineler zararda,
+tekli oynamak ve en iyi oranı almak daha iyi; Süper Lig + Bundesliga iki dönemde de ~+%8 tekli ROI.
+Asya handikabı test edildi, katkı vermediği için kuponlarda kapalı (`config.yaml`).
 
 ## Nasıl çalışır
 

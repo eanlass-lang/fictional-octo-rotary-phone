@@ -68,6 +68,22 @@ def build_coupons(picks: list[Pick], cfg: dict, sentiments: dict | None = None) 
     return [c for n in ("banko", "orta", "value") for c in coupons if c.name == n]
 
 
+def build_focus_singles(picks: list[Pick], cfg: dict, sentiments: dict | None = None) -> Coupon:
+    """Robotun iki dönemde de kârda olduğu liglerden (config: strategy.focus_leagues)
+    kupon kriterlerine uyan tüm seçimler — kombine değil, TEKLİ oynanır."""
+    focus = set(cfg.get("strategy", {}).get("focus_leagues", []))
+    sub = [p for p in picks if p.league in focus]
+    chosen = [p for c in build_coupons(sub, cfg, sentiments) for p in c.picks]
+    return Coupon(name="odak", picks=sorted(chosen, key=lambda p: p.kickoff))
+
+
+def build_value_double(coupons: list[Coupon]) -> Coupon:
+    """Value kuponundan en yüksek değerli iki seçimle ikili kupon."""
+    value = next((c for c in coupons if c.name == "value"), None)
+    picks = sorted(value.picks, key=lambda p: p.edge, reverse=True)[:2] if value else []
+    return Coupon(name="ikili", picks=picks if len(picks) == 2 else [])
+
+
 # ---------------------------------------------------------------- Korner kuponu
 LINE_NAMES = {"toplam": "Toplam", "ev": "Ev", "dep": "Dep"}
 # Kilitli dönemde en güçlü sinyal ev/deplasman çizgilerinde; toplam çizgiler ikinci planda

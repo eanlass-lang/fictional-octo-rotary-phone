@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass
+
+from .. import asian
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -111,6 +113,15 @@ def _odds(row, closing: bool) -> tuple:
         v = _f(row, *keys)
         if v:
             out.append((sel, v))
+    # Asya handikabı: ev sahibi çizgisi (AHh / kapanış AHCh) + iki tarafın ortalama oranı
+    try:
+        line = float(row.get("AHCh" if closing else "AHh") or "")
+    except ValueError:
+        line = None
+    h, a = _f(row, f"Avg{c}AHH", f"B365{c}AHH"), _f(row, f"Avg{c}AHA", f"B365{c}AHA")
+    if line is not None and h and a and abs(line * 4 - round(line * 4)) < 1e-9:
+        s1, s2 = asian.selections(line)
+        out += [(s1, h), (s2, a)]
     return tuple(out)
 
 

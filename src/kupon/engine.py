@@ -10,10 +10,24 @@ import math
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 
+from . import asian
 from .model import DixonColes, Match, market_probs
 
 MARKET_GROUPS = {"1X2": ["1", "X", "2"], "OU25": ["Ü2.5", "A2.5"], "BTTS": ["KG Var", "KG Yok"]}
 SEL_TO_MARKET = {s: m for m, sels in MARKET_GROUPS.items() for s in sels}
+
+
+def market_groups(odds_or_probs: dict) -> dict[str, list[str]]:
+    """Sabit pazarlar + (varsa) bu maçın Asya handikabı çifti."""
+    groups = dict(MARKET_GROUPS)
+    ah = sorted(s for s in odds_or_probs if asian.is_ah(s))
+    if len(ah) == 2 and ah[0].startswith("AH1") and ah[1].startswith("AH2"):
+        groups["AH"] = ah
+    return groups
+
+
+def market_of(sel: str) -> str:
+    return "AH" if asian.is_ah(sel) else SEL_TO_MARKET[sel]
 
 
 @dataclass(frozen=True)
@@ -84,7 +98,7 @@ def devig(odds: dict[str, float], method: str = "proportional") -> dict[str, flo
     seçimlere yükler; favori-sürpriz yanlılığını düzeltir ve dev'de Brier'i iyileştirir.
     """
     fair = {}
-    for group in MARKET_GROUPS.values():
+    for group in market_groups(odds).values():
         if all(s in odds and odds[s] > 1 for s in group):
             inv = [1 / odds[s] for s in group]
             if method == "power":
@@ -114,7 +128,7 @@ def combine(fair: dict[str, float], model_p: dict[str, float], mcfg: dict) -> di
         return {s: q if s not in model_p else w * q + (1 - w) * model_p[s] for s, q in fair.items()}
     coefs = mcfg.get("blend_coefs", {})
     out: dict[str, float] = {}
-    for group, sels in MARKET_GROUPS.items():
+    for group, sels in market_groups(fair).items():
         if not all(s in fair for s in sels):
             continue
         c = coefs.get(group, {})
@@ -226,7 +240,11 @@ class Engine:
                     home_att_mult=injury_multiplier(mh, mcfg["injury_penalty_per_player"], mcfg["injury_penalty_cap"]),
                     away_att_mult=injury_multiplier(ma, mcfg["injury_penalty_per_player"], mcfg["injury_penalty_cap"]),
                 )
-                model_p = market_probs(m.score_matrix(lh, la))
+                matrix = m.score_matrix(lh, la)
+                model_p = market_probs(matrix)
+                for sel in fodds:
+                    if asian.is_ah(sel):
+                        model_p[sel] = asian.effective_prob(matrix, sel)
                 xg = (round(lh, 2), round(la, 2))
             final = combine(fair, model_p, mcfg)
             for sel, o in fodds.items():
@@ -237,7 +255,7 @@ class Engine:
                 picks.append(Pick(
                     fixture_id=f.fixture_id, kickoff=f.kickoff.isoformat(), league=f.league,
                     home=f.home_name or str(f.home), away=f.away_name or str(f.away),
-                    selection=sel, market=SEL_TO_MARKET[sel], odds=round(o, 2),
+                    selection=sel, market=market_of(sel), odds=round(o, 2),
                     model_prob=None if mp is None else round(mp, 4), market_prob=round(fair[sel], 4),
                     prob=round(prob, 9), edge=round(prob * o - 1, 4),
                     xg_home=xg[0], xg_away=xg[1], missing_home=mh, missing_away=ma,

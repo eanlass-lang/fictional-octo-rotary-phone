@@ -62,7 +62,7 @@ def fixture_id(code: str, kickoff: datetime, home: str, away: str) -> str:
 
 
 def load_results(leagues: list[str], now: datetime) -> tuple[list[ResultIn], dict]:
-    """Oynanmış maçlar → (model geçmişi, {fixture_id: (hg, ag, hc, ac)})."""
+    """Oynanmış maçlar → (model geçmişi, {fixture_id: (hg, ag, hc, ac, kapanış oranları)})."""
     history, scores = [], {}
     for season in season_codes(now):
         for code in leagues:
@@ -85,7 +85,7 @@ def load_results(leagues: list[str], now: datetime) -> tuple[list[ResultIn], dic
                     hc = ac = None
                 history.append(ResultIn(LEAGUE_NAMES.get(code, code), home, away, k, hg, ag,
                                         shots=_shots(row), hc=hc, ac=ac))
-                scores[fixture_id(code, k, home, away)] = (hg, ag, hc, ac)
+                scores[fixture_id(code, k, home, away)] = (hg, ag, hc, ac, dict(_odds(row, closing=True)))
     return history, scores
 
 

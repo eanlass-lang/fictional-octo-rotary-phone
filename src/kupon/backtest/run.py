@@ -20,7 +20,7 @@ import yaml
 
 from ..coupon import build_coupons
 from ..engine import Engine, devig
-from ..tracker import pick_won
+from ..tracker import pick_return
 from .data import UTC, load
 from .vault import LookaheadError, Vault
 
@@ -91,9 +91,12 @@ def wilson(k: int, n: int, z: float = 1.96):
 
 def evaluate(decisions: list[dict], sealed: dict) -> dict:
     """Mühürlü sonuçlarla puanlama (ajan çalışması bittikten sonra)."""
-    def won(p):
+    def ret(p, odds=None):
         s = sealed[p["fixture_id"]]
-        return pick_won(p["selection"], s.hg, s.ag)
+        return pick_return(p["selection"], s.hg, s.ag, odds or p["odds"])
+
+    def won(p):
+        return ret(p) > 1
 
     def clv(p):
         close = dict(sealed[p["fixture_id"]].closing_odds)
@@ -108,12 +111,12 @@ def evaluate(decisions: list[dict], sealed: dict) -> dict:
     picks_all = []
     for d in decisions:
         for c in d["coupons"]:
-            ok = all(won(p) for p in c["picks"])
+            back = math.prod(ret(p) for p in c["picks"])
             tot = math.prod(p["odds"] for p in c["picks"])
             g = per[c["name"]]
             g["n"] += 1
-            g["won"] += ok
-            g["profit"] += (tot - 1) if ok else -1
+            g["won"] += back > 1
+            g["profit"] += back - 1
             g["odds"].append(tot)
             picks_all += [(c["name"], p) for p in c["picks"]]
     rep["kuponlar"] = {}
@@ -133,7 +136,7 @@ def evaluate(decisions: list[dict], sealed: dict) -> dict:
         if not n:
             return {}
         k = sum(won(p) for p in items)
-        profit = sum((p["odds"] - 1) if won(p) else -1 for p in items)
+        profit = sum(ret(p) - 1 for p in items)
         clvs = [c for c in (clv(p) for p in items) if c is not None]
         lo, hi = wilson(k, n)
         return {"secim": n, "tutan": k, "isabet": round(k / n, 4), "isabet_95ga": [round(lo, 3), round(hi, 3)],
@@ -143,12 +146,16 @@ def evaluate(decisions: list[dict], sealed: dict) -> dict:
                 "ort_clv": round(sum(clvs) / len(clvs), 4) if clvs else None}
     rep["secimler_tum"] = pick_stats([p for _, p in picks_all])
     rep["secimler"] = {name: pick_stats([p for n, p in picks_all if n == name]) for name in ("banko", "orta", "value")}
+    rep["secimler_pazar"] = {m: pick_stats([p for _, p in picks_all if p["market"] == m])
+                             for m in sorted({p["market"] for _, p in picks_all})}
 
     # Olasılık kalitesi: tüm adaylarda Brier (ajan vs. sadece piyasa)
     br_a = br_m = 0.0
     n = 0
     for d in decisions:
         for p in d["candidates"]:
+            if p["market"] == "AH":
+                continue
             y = 1.0 if won(p) else 0.0
             br_a += (p["prob"] - y) ** 2
             br_m += (p["market_prob"] - y) ** 2
