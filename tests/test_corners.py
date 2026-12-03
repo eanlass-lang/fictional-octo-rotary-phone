@@ -63,3 +63,37 @@ def test_predict_ignores_future_and_outputs_all_lines():
         assert abs(c["ust"] + c["alt"] - 1) < 1e-9 and abs(c["adil_ust"] - 1 / c["ust"]) < 1e-2
     # başlamış maça tahmin yok
     assert predict_corners(T0, [FixtureIn("f0", T0, "L", 0, 1)], hist) == []
+
+
+def _pred(fid, ev_ust, top_alt):
+    return {"fixture_id": fid, "league": "L", "home": f"H{fid}", "away": f"A{fid}",
+            "beklenen_ev": 5.5, "beklenen_dep": 4.0, "beklenen_toplam": 9.5,
+            "cizgiler": {"ev_4.5": {"ust": ev_ust, "alt": 1 - ev_ust, "adil_ust": 1 / ev_ust, "adil_alt": 1 / (1 - ev_ust)},
+                         "toplam_10.5": {"ust": 1 - top_alt, "alt": top_alt,
+                                         "adil_ust": 1 / (1 - top_alt), "adil_alt": 1 / top_alt}}}
+
+
+def test_corner_coupon_and_settlement(tmp_path, monkeypatch):
+    from kupon import tracker
+    from kupon.coupon import build_corner_coupon
+    from kupon.telegram import format_corner_message
+    preds = [_pred("a", 0.70, 0.60), _pred("b", 0.50, 0.80), _pred("c", 0.55, 0.55), _pred("d", 0.72, 0.50)]
+    picks = build_corner_coupon(preds, picks=3, min_prob=0.65)
+    assert [p["fixture_id"] for p in picks] == ["b", "d", "a"]      # c: eşik altı, maç başına 1 seçim
+    assert picks[0]["selection"] == "Toplam 10.5 Alt" and picks[1]["selection"] == "Ev 4.5 Üst"
+    assert "Korner Kuponu" in format_corner_message("2026-12-03", picks, preds)
+
+    monkeypatch.setattr(tracker, "HISTORY", tmp_path / "h.json")
+    tracker.record("2026-12-03", [])
+    tracker.record_corners("2026-12-03", picks)
+    tracker.record("2026-12-03", [])                     # maç kuponu yeniden yazılınca korner silinmemeli
+    assert len(tracker.load()) == 1
+    tracker.settle_from_scores({"b": (1, 1, 4, 5), "d": (2, 0, 6, 2), "a": (0, 0, 5, 3)})
+    h = tracker.load()[0]
+    assert h["status"] == "kazandı" and h["picks"][0]["corners"] == "4-5"
+    assert "1/1 korner kuponu" in tracker.summary(coupons=("korner",))
+    assert tracker.summary() == ""                       # maç kuponu özetine karışmaz
+    tracker.settle_from_scores({})
+    tracker.record_corners("2026-12-04", picks)
+    tracker.settle_from_scores({"b": (1, 1, 6, 5)})       # toplam 11 > 10.5 → Alt kaybetti
+    assert tracker.load()[-1]["status"] == "kaybetti"

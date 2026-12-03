@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .coupon import Coupon
+from .coupon import Coupon, best_corner_pick
 
 TITLES = {"banko": "🟢 BANKO", "orta": "🟡 ORTA", "value": "🔴 VALUE / SÜRPRİZ"}
 
@@ -23,42 +23,48 @@ def _time(iso: str) -> str:
         return ""
 
 
-LINE_NAMES = {"toplam": "Toplam", "ev": "Ev", "dep": "Dep"}
-# Kilitli dönemde en güçlü sinyal ev/deplasman çizgilerinde; toplam çizgiler ikinci planda
-CORNER_PRIORITY = {"ev": 0.02, "dep": 0.02, "toplam": 0.0}
-
-
-def best_corner_pick(pred: dict, min_prob: float = 0.65):
-    best = None
-    for key, v in pred["cizgiler"].items():
-        scope, line = key.split("_")
-        for side, label, fair in (("ust", "Üst", "adil_ust"), ("alt", "Alt", "adil_alt")):
-            p = v[side]
-            score = p + CORNER_PRIORITY[scope]
-            if p >= min_prob and (best is None or score > best[0]):
-                best = (score, f"{LINE_NAMES[scope]} {line} {label}", p, v[fair])
-    return best
-
-
 def corner_section(corners: list[dict], kickoffs: dict, limit: int = 10) -> list[str]:
     e = html.escape
-    rows = []
-    for c in corners:
-        b = best_corner_pick(c)
-        rows.append((kickoffs.get(c["fixture_id"], ""), c, b))
-    rows.sort(key=lambda r: r[0])
-    out = ["", "<b>🚩 KORNER TAHMİNLERİ</b>"]
+    rows = sorted(((kickoffs.get(c["fixture_id"], ""), c, best_corner_pick(c)) for c in corners),
+                  key=lambda r: r[0])
+    out = ["", "<b>📋 Maç maç korner beklentisi</b>"]
     for ko, c, b in rows[:limit]:
         out.append(f"• {_time(ko) if ko else ''} {e(c['home'])} – {e(c['away'])}: "
                    f"beklenen {c['beklenen_ev']:.1f} – {c['beklenen_dep']:.1f} (toplam {c['beklenen_toplam']:.1f})")
         if b:
-            out.append(f"   ➜ <b>{e(b[1])}</b> %{b[2] * 100:.0f} | adil oran {b[3]:.2f}")
-    out.append("<i>Sitedeki korner oranı adil orandan yüksekse bahis değerli demektir.</i>")
+            out.append(f"   ➜ {e(b['selection'])} %{b['prob'] * 100:.0f} | adil oran {b['odds']:.2f}")
     return out
 
 
-def format_message(day: str, coupons: list[Coupon], record: str = "",
-                   corners: list[dict] | None = None, kickoffs: dict | None = None) -> str:
+def format_corner_message(day: str, picks: list[dict], corners: list[dict],
+                          kickoffs: dict | None = None, record: str = "") -> str:
+    e = html.escape
+    kickoffs = kickoffs or {}
+    lines = [f"<b>🚩 Günün Korner Kuponu – {day}</b>"]
+    if record:
+        lines.append(f"<i>{e(record)}</i>")
+    lines.append("")
+    if not picks:
+        lines.append("Bugün %65 üstü güvenli korner seçimi yok.")
+    else:
+        total, hit = 1.0, 1.0
+        for p in picks:
+            total *= p["odds"]
+            hit *= p["prob"]
+        lines.append(f"<b>🚩 KORNER</b> — adil toplam oran <b>{total:.2f}</b> (tutma ihtimali ~%{hit * 100:.0f})")
+        for p in sorted(picks, key=lambda p: kickoffs.get(p["fixture_id"], "")):
+            ko = kickoffs.get(p["fixture_id"], "")
+            lines.append(f"• {_time(ko) if ko else ''} {e(p['home'])} – {e(p['away'])} <i>({e(p['league'])})</i>")
+            lines.append(f"   ➜ <b>{e(p['selection'])}</b> | olasılık %{p['prob'] * 100:.0f}, adil oran {p['odds']:.2f}")
+    if corners:
+        lines += corner_section(corners, kickoffs)
+    lines.append("")
+    lines.append("<i>Korner oranı verisi yok: sitedeki oran adil orandan yüksekse oyna, düşükse geç. "
+                 "Sorumlu oyna.</i>")
+    return "\n".join(lines)
+
+
+def format_message(day: str, coupons: list[Coupon], record: str = "") -> str:
     e = html.escape
     lines = [f"<b>⚽ Günün Kuponları – {day}</b>"]
     if record:
@@ -82,8 +88,6 @@ def format_message(day: str, coupons: list[Coupon], record: str = "",
                 lines.append(f"   🚑 {e(', '.join(m.split(' – ')[0] for m in missing[:6]))}")
             if p.commentary:
                 lines.append(f"   💬 {e(p.commentary)}")
-    if corners:
-        lines += corner_section(corners, kickoffs or {})
     lines.append("")
     lines.append("<i>Oranlar uluslararası piyasa medyanıdır; İddaa oranını ve MBS'yi kontrol et. "
                  "Sorumlu oyna.</i>")
@@ -92,8 +96,9 @@ def format_message(day: str, coupons: list[Coupon], record: str = "",
 
 def send(text: str) -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not token or not chat:
+    # Virgülle birden fazla hedef verilebilir: ör. "123456789,@kanaladi"
+    chats = [c.strip() for c in os.environ.get("TELEGRAM_CHAT_ID", "").split(",") if c.strip()]
+    if not token or not chats:
         print("(Telegram ayarlı değil, mesaj konsola yazıldı)\n")
         print(text)
         return
@@ -105,8 +110,16 @@ def send(text: str) -> None:
             cur = ""
         cur += line + "\n"
     chunks.append(cur)
-    for c in chunks:
-        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                          json={"chat_id": chat, "text": c, "parse_mode": "HTML",
-                                "disable_web_page_preview": True}, timeout=30)
-        r.raise_for_status()
+    errors = []
+    for chat in chats:
+        try:
+            for c in chunks:
+                r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                                  json={"chat_id": chat, "text": c, "parse_mode": "HTML",
+                                        "disable_web_page_preview": True}, timeout=30)
+                r.raise_for_status()
+        except requests.RequestException as ex:   # bir hedef bozuksa diğerlerine yine gönder
+            print(f"  ! Telegram hedefi {chat}: {getattr(ex.response, 'text', ex)}")
+            errors.append(chat)
+    if errors and len(errors) == len(chats):
+        raise RuntimeError("Telegram'a hiçbir hedefe gönderilemedi")

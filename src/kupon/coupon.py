@@ -66,3 +66,36 @@ def build_coupons(picks: list[Pick], cfg: dict, sentiments: dict | None = None) 
         used |= seen
         coupons.append(Coupon(name=name, picks=chosen))
     return [c for n in ("banko", "orta", "value") for c in coupons if c.name == n]
+
+
+# ---------------------------------------------------------------- Korner kuponu
+LINE_NAMES = {"toplam": "Toplam", "ev": "Ev", "dep": "Dep"}
+# Kilitli dönemde en güçlü sinyal ev/deplasman çizgilerinde; toplam çizgiler ikinci planda
+CORNER_PRIORITY = {"ev": 0.02, "dep": 0.02, "toplam": 0.0}
+
+
+def best_corner_pick(pred: dict, min_prob: float = 0.65) -> dict | None:
+    """Bir maç için en güvenli korner seçimi (olasılık ≥ min_prob)."""
+    best = None
+    for key, v in pred["cizgiler"].items():
+        scope, line = key.split("_")
+        for side, label, fair in (("ust", "Üst", "adil_ust"), ("alt", "Alt", "adil_alt")):
+            p = v[side]
+            score = p + CORNER_PRIORITY[scope]
+            if p >= min_prob and (best is None or score > best["score"]):
+                best = {"score": score, "scope": scope, "line": float(line), "side": side,
+                        "selection": f"{LINE_NAMES[scope]} {line} {label}",
+                        "prob": round(p, 4), "odds": round(v[fair], 2)}
+    return best
+
+
+def build_corner_coupon(corners: list[dict], picks: int = 3, min_prob: float = 0.65) -> list[dict]:
+    """Ayrı korner kuponu: her maçtan en fazla bir seçim, en güvenli `picks` tanesi."""
+    cands = []
+    for c in corners:
+        b = best_corner_pick(c, min_prob)
+        if b:
+            cands.append(b | {"fixture_id": c["fixture_id"], "league": c.get("league", ""),
+                              "home": c["home"], "away": c["away"]})
+    cands.sort(key=lambda b: b["score"], reverse=True)
+    return [{k: v for k, v in b.items() if k != "score"} for b in cands[:picks]]

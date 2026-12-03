@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from . import commentary, telegram, tracker
-from .coupon import build_coupons
+from .coupon import build_corner_coupon, build_coupons
 from .engine import Engine
 
 
@@ -68,21 +68,30 @@ def main() -> None:
 
     coupons = build_coupons(picks, cfg, {fid: n["stances"] for fid, n in notes.items()})
     tracker.record(day, coupons)
+    corner_cfg = cfg.get("corners", {})
+    corner_picks = build_corner_coupon(corner_preds, corner_cfg.get("coupon_picks", 3),
+                                       corner_cfg.get("coupon_min_prob", 0.65)) if corner_preds else []
+    tracker.record_corners(day, corner_picks)
 
     out = Path("data/daily") / f"{day}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"day": day, "generated_at": now.isoformat(),
                                "picks": [p.to_dict() for p in picks],
                                "corners": corner_preds,
+                               "corner_coupon": corner_picks,
                                "commentary": {str(k): v for k, v in notes.items()}},
                               ensure_ascii=False, indent=1))
 
-    msg = telegram.format_message(day, coupons, tracker.summary(),
-                                  corners=corner_preds, kickoffs={p.fixture_id: p.kickoff for p in picks})
-    if args.no_send:
-        print(msg)
-    else:
-        telegram.send(msg)
+    msgs = [telegram.format_message(day, coupons, tracker.summary())]
+    if corner_cfg.get("enabled", True) and corner_preds:
+        msgs.append(telegram.format_corner_message(
+            day, corner_picks, corner_preds, {p.fixture_id: p.kickoff for p in picks},
+            tracker.summary(coupons=("korner",))))
+    for msg in msgs:
+        if args.no_send:
+            print(msg + "\n")
+        else:
+            telegram.send(msg)
 
 
 if __name__ == "__main__":
