@@ -3,7 +3,7 @@
   "day": "2026-12-03",
   "coupon": "orta",
   "total_odds": 1.71,
-  "status": "bekliyor",
+  "status": "kaybetti",
   "picks": [
    {
     "fixture_id": "E0:20261203:Tottenham:Fulham",
@@ -23,7 +23,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kaybetti",
+    "score": "1-1",
+    "return": 0.0
    }
   ]
  }
