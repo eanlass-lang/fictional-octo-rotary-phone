@@ -8,3 +8,4 @@ data/fd/
 reports/*.json
 .claude/
 data/fd_live/
+data/espn/
