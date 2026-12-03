@@ -1,0 +1,36 @@
+name: Claude testi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "anthropic>=2.16"
+      - name: ANTHROPIC_API_KEY çalışıyor mu? (token harcamaz)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, sys, anthropic
+          key = os.environ.get("ANTHROPIC_API_KEY", "")
+          if not key:
+              sys.exit("ANTHROPIC_API_KEY secret'ı boş")
+          if not key.startswith("sk-ant-api"):
+              print("UYARI: anahtar 'sk-ant-api' ile başlamıyor; bu bir API anahtarı olmayabilir")
+          try:
+              m = anthropic.Anthropic().models.retrieve("claude-opus-5-5")
+              print(f"TAMAM: anahtar çalışıyor, model erişimi var: {m.id}")
+          except anthropic.AuthenticationError as e:
+              sys.exit(f"HATA 401: anahtar geçersiz ({e.message})")
+          except anthropic.PermissionDeniedError as e:
+              sys.exit(f"HATA 403: erişim izni yok ({e.message})")
+          except anthropic.APIStatusError as e:
+              sys.exit(f"HATA {e.status_code}: {e.message}")
+          except anthropic.APIConnectionError as e:
+              sys.exit(f"Bağlantı hatası: {e}")
+          PY
