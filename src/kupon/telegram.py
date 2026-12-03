@@ -94,10 +94,11 @@ def format_message(day: str, coupons: list[Coupon], record: str = "") -> str:
     return "\n".join(lines)
 
 
-def send(text: str) -> None:
+def send(text: str, extra_chats: list | None = None) -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    # Virgülle birden fazla hedef verilebilir: ör. "123456789,@kanaladi"
+    # Virgülle birden fazla hedef verilebilir: ör. "123456789,@kanaladi"; config'teki kanallar da eklenir
     chats = [c.strip() for c in os.environ.get("TELEGRAM_CHAT_ID", "").split(",") if c.strip()]
+    chats += [str(c).strip() for c in (extra_chats or []) if str(c).strip() and str(c).strip() not in chats]
     if not token or not chats:
         print("(Telegram ayarlı değil, mesaj konsola yazıldı)\n")
         print(text)

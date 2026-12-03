@@ -7,15 +7,39 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Deneme mesajı gönder
+      - uses: actions/checkout@v4
+      - name: Deneme mesajı gönder + botun eklendiği kanalları listele
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          test -n "$TOKEN" || { echo "TELEGRAM_BOT_TOKEN secret'ı boş"; exit 1; }
-          test -n "$CHAT"  || { echo "TELEGRAM_CHAT_ID secret'ı boş"; exit 1; }
-          curl -sS "https://api.telegram.org/bot${TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${CHAT}" \
-            --data-urlencode "text=✅ Kupon Asistanı bağlandı! Günlük kuponlar buraya gelecek." \
-            -o /tmp/r.json
-          python3 -c "import json,sys;d=json.load(open('/tmp/r.json'));print('ok' if d.get('ok') else d);sys.exit(0 if d.get('ok') else 1)"
+          pip install -q pyyaml requests
+          python3 - <<'PY'
+          import os, sys, requests, yaml
+          token = os.environ.get("TOKEN")
+          if not token:
+              sys.exit("TELEGRAM_BOT_TOKEN secret'ı boş")
+          api = f"https://api.telegram.org/bot{token}"
+          # Botun yönetici yapıldığı kanallar (son 24 saatteki güncellemelerden)
+          ups = requests.get(f"{api}/getUpdates", params={"allowed_updates": '["my_chat_member","channel_post"]'}, timeout=30).json()
+          seen = {}
+          for u in ups.get("result", []):
+              m = u.get("my_chat_member") or {}
+              chat = m.get("chat") or (u.get("channel_post") or {}).get("chat")
+              if chat and chat.get("type") == "channel":
+                  seen[chat["id"]] = (chat.get("title"), chat.get("username"), (m.get("new_chat_member") or {}).get("status"))
+          for cid, (title, user, status) in seen.items():
+              print(f"KANAL: {title} | id={cid} | @{user} | bot durumu={status}")
+          if not seen:
+              print("Botun eklendiği kanal görünmüyor (son 24 saatte eklenmediyse normal)")
+          cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+          targets = [c.strip() for c in os.environ.get("CHAT", "").split(",") if c.strip()]
+          targets += [str(c) for c in (cfg.get("telegram") or {}).get("channels") or []]
+          ok = True
+          for t in targets:
+              r = requests.post(f"{api}/sendMessage", json={"chat_id": t,
+                  "text": "✅ Kupon Asistanı bağlandı! Günlük kuponlar buraya gelecek."}, timeout=30).json()
+              print(f"{t}: {'ok' if r.get('ok') else r}")
+              ok &= bool(r.get("ok"))
+          sys.exit(0 if ok and targets else 1)
+          PY

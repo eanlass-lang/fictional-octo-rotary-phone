@@ -91,7 +91,7 @@ def main() -> None:
         if args.no_send:
             print(msg + "\n")
         else:
-            telegram.send(msg)
+            telegram.send(msg, cfg.get("telegram", {}).get("channels"))
 
 
 if __name__ == "__main__":
