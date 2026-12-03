@@ -55,7 +55,7 @@ corners:
 # Kuponların gideceği ek Telegram kanalları (bot kanalda yönetici olmalı).
 # Public kanal: "@kanaladi"  ·  özel kanal: -100 ile başlayan sayı
 telegram:
-  channels: []
+  channels: [-1005720108386]     # Kuponcum
 
 markets: [1X2, OU25, BTTS]        # MS, 2.5 Alt/Üst, KG Var/Yok
 
