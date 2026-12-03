@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import commentary, telegram, tracker
+from . import analyst, commentary, telegram, tracker
 from .coupon import build_corner_coupon, build_coupons, build_focus_singles, build_play, build_value_double
 from .engine import Engine
 
@@ -21,6 +21,7 @@ def run_fd(cfg: dict, day: str, now: datetime):
     print("Sonuçlar indiriliyor")
     history, scores = live_fd.load_results(leagues, now)
     tracker.settle_from_scores(scores)
+    analyst.settle(scores)
     print(f"  {len(history)} oynanmış maç")
     fixtures, odds = live_fd.load_fixtures(leagues, day, cfg["timezone"], now)
     print(f"{day}: {len(fixtures)} maç (oranlı)")
@@ -28,7 +29,7 @@ def run_fd(cfg: dict, day: str, now: datetime):
     if cfg.get("corners", {}).get("enabled", True):
         from .corners import predict_corners
         corner_preds = predict_corners(now, fixtures, history, cfg)
-    return Engine(cfg).generate_picks(now, fixtures, odds, history), corner_preds
+    return Engine(cfg).generate_picks(now, fixtures, odds, history), corner_preds, (fixtures, odds)
 
 
 def run_api(cfg: dict, day: str, now: datetime):
@@ -40,7 +41,7 @@ def run_api(cfg: dict, day: str, now: datetime):
         tracker.settle(api)
     except BudgetExceeded as e:
         print(f"  ! {e}")
-    return analyse_day(api, cfg, day, as_of=now), []
+    return analyse_day(api, cfg, day, as_of=now), [], ([], {})
 
 
 def main() -> None:
@@ -57,7 +58,7 @@ def main() -> None:
     day = args.date or now.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat()
     source = args.source or cfg.get("data_source", "fd")
 
-    picks, corner_preds = run_fd(cfg, day, now) if source == "fd" else run_api(cfg, day, now)
+    picks, corner_preds, (fixtures, odds) = run_fd(cfg, day, now) if source == "fd" else run_api(cfg, day, now)
     print(f"{len(picks)} seçim adayı")
 
     print("Yorumlar toplanıyor")
@@ -99,6 +100,11 @@ def main() -> None:
         msgs.append(telegram.format_corner_message(
             day, corner_picks, corner_preds, {p.fixture_id: p.kickoff for p in picks},
             tracker.summary(coupons=("korner",))))
+    if fixtures and cfg.get("analyst", {}).get("enabled"):
+        print("Claude yorumcu (deneme)")
+        new = analyst.run(cfg, day, fixtures, odds)
+        if new:
+            msgs.append(telegram.format_analyst(day, new, analyst.stats(), strat.get("stake_tl", 1000)))
     for msg in msgs:
         if args.no_send:
             print(msg + "\n")
