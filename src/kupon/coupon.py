@@ -77,6 +77,13 @@ def build_focus_singles(picks: list[Pick], cfg: dict, sentiments: dict | None = 
     return Coupon(name="odak", picks=sorted(chosen, key=lambda p: p.kickoff))
 
 
+def build_play(focus: Coupon, used_this_week: int, weekly_max: int) -> Coupon:
+    """Gerçekten oynanacaklar: haftalık hakkın kalanı kadar odak tekli, en değerliden başlayarak."""
+    left = max(0, weekly_max - used_this_week)
+    picks = sorted(focus.picks, key=lambda p: p.edge, reverse=True)[:left]
+    return Coupon(name="oyun", picks=sorted(picks, key=lambda p: p.kickoff))
+
+
 def build_value_double(coupons: list[Coupon]) -> Coupon:
     """Value kuponundan en yüksek değerli iki seçimle ikili kupon."""
     value = next((c for c in coupons if c.name == "value"), None)

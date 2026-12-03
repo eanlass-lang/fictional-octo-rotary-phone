@@ -10,7 +10,7 @@ import requests
 
 from .coupon import Coupon, best_corner_pick
 
-TITLES = {"odak": "⭐ ODAK TEKLİLER (Süper Lig + Bundesliga)", "value": "🔴 VALUE TEKLİLER",
+TITLES = {"oyun": "💰 BUGÜN OYNANACAKLAR", "odak": "⭐ ODAK TEKLİLER (Süper Lig + Bundesliga)", "value": "🔴 VALUE TEKLİLER",
           "ikili": "🎯 VALUE İKİLİ", "banko": "🟢 BANKO (kombine)", "orta": "🟡 ORTA (kombine)"}
 
 
@@ -72,19 +72,22 @@ def sel_label(sel: str, home: str = "", away: str = "") -> str:
     return {"1": "MS 1", "X": "MS X", "2": "MS 2"}.get(sel, sel)
 
 
-ORDER = ("odak", "value", "ikili", "banko", "orta")
+ORDER = ("oyun", "odak", "value", "ikili", "banko", "orta")
 NOTES = {
-    "odak": "Testte en iyi sonuç (~+%8): her birini AYRI (tekli) oyna.",
-    "value": "Her birini ayrı (tekli) oyna.",
-    "ikili": "Value kuponunun en değerli iki seçimi.",
-    "banko": "Eğlencelik: kombineler testte zararda, küçük oyna.",
-    "orta": "Eğlencelik: kombineler testte zararda, küçük oyna.",
+    "odak": "Takip amaçlı: oynanacaklar yukarıda (haftalık hak dolunca buradakiler oynanmaz).",
+    "value": "Takip amaçlı, oynamıyoruz (son 3 ayda zararda).",
+    "ikili": "Takip amaçlı, oynamıyoruz.",
+    "banko": "Takip amaçlı, oynamıyoruz (kombineler testte zararda).",
+    "orta": "Takip amaçlı, oynamıyoruz (kombineler testte zararda).",
 }
 
 
-def format_message(day: str, coupons: list[Coupon], record: str = "") -> str:
+def format_message(day: str, coupons: list[Coupon], record: str = "", stake: float = 1000,
+                   week: tuple | None = None, money: str = "") -> str:
     e = html.escape
     lines = [f"<b>⚽ Günün Kuponları – {day}</b>"]
+    if money:
+        lines.append(f"<b>{e(money)}</b>")
     if record:
         lines.append(f"<i>{e(record)}</i>")
     by = {c.name: c for c in coupons}
@@ -93,6 +96,20 @@ def format_message(day: str, coupons: list[Coupon], record: str = "") -> str:
         if c is None:
             continue
         lines.append("")
+        if name == "oyun":
+            used, mx = week or (0, 5)
+            if not c.picks:
+                reason = "bu haftanın hakkı doldu" if used >= mx else "bugün kriterlere uyan odak maçı yok"
+                lines.append(f"<b>{TITLES[name]}</b>: yok ({reason}, haftalık {used}/{mx})")
+                continue
+            amount = f"{stake:,.0f}".replace(",", ".")
+            lines.append(f"<b>{TITLES[name]}</b> — her biri <b>{amount} TL</b>, tekli "
+                         f"(haftalık hak {used + len(c.picks)}/{mx})")
+            for p in c.picks:
+                lines.append(f"• {_time(p.kickoff)} {e(p.home)} – {e(p.away)} <i>({e(p.league)})</i>")
+                lines.append(f"   ➜ <b>{e(sel_label(p.selection))}</b> @ {p.odds} (en az {1 / p.prob:.2f}) "
+                             f"| olasılık %{p.prob * 100:.0f} | kazanırsa +{stake * (p.odds - 1):,.0f} TL".replace(",", "."))
+            continue
         if not c.picks:
             lines.append(f"<b>{TITLES[name]}</b>: bugün kriterlere uyan maç yok")
             continue
@@ -123,23 +140,24 @@ def format_message(day: str, coupons: list[Coupon], record: str = "") -> str:
 
 ICON = {"kazandı": "✅", "kaybetti": "❌", "iade": "↩️", "yarım kazandı": "🟢", "yarım kaybetti": "🟠",
         "iptal": "⛔", None: "⏳"}
-TITLES_PLAIN = {"odak": "⭐ ODAK TEKLİLER", "value": "🔴 VALUE TEKLİLER", "ikili": "🎯 VALUE İKİLİ",
+TITLES_PLAIN = {"oyun": "💰 OYNADIKLARIMIZ", "odak": "⭐ ODAK TEKLİLER", "value": "🔴 VALUE TEKLİLER", "ikili": "🎯 VALUE İKİLİ",
                 "banko": "🟢 BANKO", "orta": "🟡 ORTA", "korner": "🚩 KORNER"}
 
 
-def format_results(items: list[dict]) -> str:
+def format_results(items: list[dict], stake: float = 1000, money: str = "") -> str:
     """Sonuçlanan kuponlar: tuttu mu, maç maç skorlar."""
     e = html.escape
     lines = ["<b>📊 Kupon Sonuçları</b>"]
     for h in items:
         lines.append("")
         title = TITLES_PLAIN.get(h["coupon"], h["coupon"])
-        if h["coupon"] in ("odak", "value"):
+        if h["coupon"] in ("oyun", "odak", "value"):
             done = [p for p in h["picks"] if p["result"] not in (None, "iptal")]
             back = sum(p.get("return", p["odds"] if p["result"] == "kazandı" else 0) for p in done)
             w = sum(p["result"] in ("kazandı", "yarım kazandı") for p in done)
-            lines.append(f"<b>{title}</b> ({h['day']}): {w}/{len(done)} tuttu, "
-                         f"kâr <b>{back - len(done):+.2f}</b> birim")
+            gain = (f"<b>{(back - len(done)) * stake:+,.0f} TL</b>".replace(",", ".") if h["coupon"] == "oyun"
+                    else f"<b>{back - len(done):+.2f}</b> birim")
+            lines.append(f"<b>{title}</b> ({h['day']}): {w}/{len(done)} tuttu, kâr {gain}")
         else:
             st = h["status"]
             head = {"kazandı": "TUTTU ✅", "kaybetti": "TUTMADI ❌", "kısmi kayıp": "kısmen kaybetti 🟠",
@@ -150,6 +168,8 @@ def format_results(items: list[dict]) -> str:
             score = p.get("corners") and f"korner {p['corners']}" or p.get("score", "")
             lines.append(f"{ICON.get(p['result'], '⏳')} {e(p['home'])} – {e(p['away'])} {e(score)} · "
                          f"{e(sel_label(p['selection']))} @ {p['odds']}")
+    if money:
+        lines += ["", f"<b>{e(money)}</b>"]
     return "\n".join(lines)
 
 

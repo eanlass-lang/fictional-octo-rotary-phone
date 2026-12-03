@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from . import commentary, telegram, tracker
-from .coupon import build_corner_coupon, build_coupons, build_focus_singles, build_value_double
+from .coupon import build_corner_coupon, build_coupons, build_focus_singles, build_play, build_value_double
 from .engine import Engine
 
 
@@ -68,7 +68,11 @@ def main() -> None:
 
     stances = {fid: n["stances"] for fid, n in notes.items()}
     coupons = build_coupons(picks, cfg, stances)
-    extra = [build_focus_singles(picks, cfg, stances)]
+    strat = cfg.get("strategy", {})
+    focus = build_focus_singles(picks, cfg, stances)
+    used = tracker.week_used(day)
+    play = build_play(focus, used, strat.get("weekly_max", 5))
+    extra = [play, focus]
     if cfg.get("strategy", {}).get("value_double", True):
         extra.append(build_value_double(coupons))
     coupons = extra + coupons
@@ -89,7 +93,8 @@ def main() -> None:
                                "commentary": {str(k): v for k, v in notes.items()}},
                               ensure_ascii=False, indent=1))
 
-    msgs = [telegram.format_message(day, coupons, tracker.summary())]
+    msgs = [telegram.format_message(day, coupons, tracker.summary(), stake=strat.get("stake_tl", 1000),
+                                    week=(used, strat.get("weekly_max", 5)), money=tracker.money(strat.get("stake_tl", 1000), day))]
     if corner_cfg.get("enabled", True) and corner_preds:
         msgs.append(telegram.format_corner_message(
             day, corner_picks, corner_preds, {p.fixture_id: p.kickoff for p in picks},

@@ -77,3 +77,19 @@ def test_singles_settlement_and_summary(tmp_path, monkeypatch):
     tracker.settle_from_scores({"b": (0, 1)})
     assert tracker.load()[1]["status"] == "kaybetti"
     assert "TUTMADI" in format_results([tracker.load()[1]])
+
+
+def test_weekly_cap_and_money(tmp_path, monkeypatch):
+    from kupon.coupon import build_play
+    monkeypatch.setattr(tracker, "HISTORY", tmp_path / "h.json")
+    focus = Coupon("odak", [_pick(f, "Süper Lig", odds=1.8, edge=e) for f, e in (("a", .05), ("b", .2), ("c", .1), ("d", .01))])
+    # Pazartesi 3 oyun oynandı → Çarşamba sadece 2 hak kalır, en değerli 2 seçim
+    tracker.record("2026-11-30", [Coupon("oyun", focus.picks[:3])])
+    assert tracker.week_used("2026-12-02") == 3
+    play = build_play(focus, tracker.week_used("2026-12-02"), 5)
+    assert {p.fixture_id for p in play.picks} == {"b", "c"}
+    assert tracker.week_used("2026-12-07") == 0          # yeni hafta
+    tracker.settle_from_scores({"a": (1, 0), "b": (0, 1), "c": (2, 2)})
+    assert tracker.money(1000, "2026-12-02") == "💰 Toplam: 3 kupon, -1.200 TL · bu hafta -1.200 TL"
+    msg = format_message("2026-12-02", [play], stake=1000, week=(3, 5))
+    assert "1.000 TL" in msg and "haftalık hak 5/5" in msg and "+800 TL" in msg

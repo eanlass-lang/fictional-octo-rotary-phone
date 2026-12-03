@@ -62,6 +62,10 @@ telegram:
 strategy:
   focus_leagues: [Süper Lig, Bundesliga]
   value_double: true             # value kuponundan en değerli 2 seçimle ikili
+  # Oyun kuralı: kupon başına sabit tutar, haftada (Pzt-Paz) en fazla N kupon; sadece odak tekliler.
+  # 3 dönemde de kârda: 2023-25 +%11, 2025-26 +%7, son 3 ay +%2 (karışık oynamak son 3 ay -%10).
+  stake_tl: 1000
+  weekly_max: 5
 
 markets: [1X2, OU25, BTTS]        # MS, 2.5 Alt/Üst, KG Var/Yok
 # Asya handikabı (AH) kodda hazır ama kuponlara KAPALI: dev testinde (2023-25) model ağırlığı

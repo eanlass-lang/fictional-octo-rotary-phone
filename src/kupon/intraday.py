@@ -14,6 +14,8 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from zoneinfo import ZoneInfo
+
 import requests
 import yaml
 
@@ -122,7 +124,9 @@ def main() -> None:
     done = [h for h in tracker.load() if h["status"] != "bekliyor" and h["day"] in recent
             and f"{h['day']}:{h['coupon']}" not in state["reported"]]
     if done:
-        send(telegram.format_results(done))
+        stake = cfg.get("strategy", {}).get("stake_tl", 1000)
+        today = now.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat()
+        send(telegram.format_results(done, stake, tracker.money(stake, today)))
         state["reported"] += [f"{h['day']}:{h['coupon']}" for h in done]
 
     # 2) Maç önü

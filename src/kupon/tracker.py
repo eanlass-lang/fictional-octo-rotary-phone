@@ -12,8 +12,8 @@ HISTORY = Path("data/history.json")
 FINISHED = {"FT", "AET", "PEN"}
 VOID = {"PST", "CANC", "ABD", "AWD", "WO"}
 FINAL = ("kazandı", "kaybetti", "kısmi kayıp", "iade")
-SINGLES = ("odak", "value")          # tekli oynanan gruplar: kâr seçim başına hesaplanır
-NAMES = {"odak": "⭐ odak tekli", "value": "value tekli", "ikili": "value ikili",
+SINGLES = ("oyun", "odak", "value")          # tekli oynanan gruplar: kâr seçim başına hesaplanır
+NAMES = {"oyun": "💰 oyun", "odak": "⭐ odak tekli", "value": "value tekli", "ikili": "value ikili",
          "banko": "banko", "orta": "orta", "korner": "korner"}
 
 
@@ -163,7 +163,36 @@ def settle(api: ApiFootball) -> None:
     save(items)
 
 
-def summary(last_n_days: int = 30, coupons: tuple = ("odak", "value", "ikili", "banko", "orta")) -> str:
+def week_used(day: str) -> int:
+    """Bu hafta (Pazartesi'den bu yana, bugün hariç) oynanan kupon sayısı."""
+    from datetime import date, timedelta
+    d = date.fromisoformat(day)
+    start = (d - timedelta(days=d.weekday())).isoformat()
+    return sum(len(h["picks"]) for h in load() if h["coupon"] == "oyun" and start <= h["day"] < day)
+
+
+def money(stake: float, day: str | None = None) -> str:
+    """Oynanan kuponların TL sonucu: bu hafta ve toplam."""
+    from datetime import date, timedelta
+    items = [h for h in load() if h["coupon"] == "oyun"]
+    def pnl(hs):
+        rets = [r for h in hs for r in (_ret(p) for p in h["picks"]) if r is not None]
+        return len(rets), sum(rets) - len(rets)
+    n, tot = pnl(items)
+    if not n:
+        return ""
+    tl = lambda x: f"{x:+,.0f}".replace(",", ".") + " TL"
+    out = f"💰 Toplam: {n} kupon, {tl(tot * stake)}"
+    if day:
+        d = date.fromisoformat(day)
+        start = (d - timedelta(days=d.weekday())).isoformat()
+        wn, wt = pnl([h for h in items if h["day"] >= start])
+        if wn:
+            out += f" · bu hafta {tl(wt * stake)}"
+    return out
+
+
+def summary(last_n_days: int = 30, coupons: tuple = ("oyun", "odak", "value", "ikili", "banko", "orta")) -> str:
     """Son günlerin sonuçları. Tekli gruplar seçim başına 1 birim; kombineler kupon başına 1 birim.
     Korner kuponu sadece adil oranla izlendiği için ROI'siz."""
     items = load()
