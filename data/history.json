@@ -1,0 +1,30 @@
+[
+ {
+  "day": "2026-12-03",
+  "coupon": "orta",
+  "total_odds": 1.71,
+  "status": "bekliyor",
+  "picks": [
+   {
+    "fixture_id": "E0:20261203:Tottenham:Fulham",
+    "kickoff": "2026-12-03T20:00:00+00:00",
+    "league": "Premier Lig",
+    "home": "Tottenham",
+    "away": "Fulham",
+    "selection": "1",
+    "market": "1X2",
+    "odds": 1.71,
+    "model_prob": 0.4283,
+    "market_prob": 0.5621,
+    "prob": 0.598950175,
+    "edge": 0.0242,
+    "xg_home": 1.27,
+    "xg_away": 0.95,
+    "missing_home": [],
+    "missing_away": [],
+    "commentary": "",
+    "result": null
+   }
+  ]
+ }
+]

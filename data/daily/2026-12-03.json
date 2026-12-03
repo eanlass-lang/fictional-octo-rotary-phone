@@ -1,0 +1,169 @@
+{
+ "day": "2026-12-03",
+ "generated_at": "2026-12-03T08:46:51.649258+00:00",
+ "picks": [
+  {
+   "fixture_id": "E0:20261203:Tottenham:Fulham",
+   "kickoff": "2026-12-03T20:00:00+00:00",
+   "league": "Premier Lig",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "selection": "1",
+   "market": "1X2",
+   "odds": 1.71,
+   "model_prob": 0.4283,
+   "market_prob": 0.5621,
+   "prob": 0.598950175,
+   "edge": 0.0242,
+   "xg_home": 1.27,
+   "xg_away": 0.95,
+   "missing_home": [],
+   "missing_away": [],
+   "commentary": ""
+  },
+  {
+   "fixture_id": "E0:20261203:Tottenham:Fulham",
+   "kickoff": "2026-12-03T20:00:00+00:00",
+   "league": "Premier Lig",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "selection": "X",
+   "market": "1X2",
+   "odds": 3.79,
+   "model_prob": 0.3002,
+   "market_prob": 0.2391,
+   "prob": 0.221651522,
+   "edge": -0.1599,
+   "xg_home": 1.27,
+   "xg_away": 0.95,
+   "missing_home": [],
+   "missing_away": [],
+   "commentary": ""
+  },
+  {
+   "fixture_id": "E0:20261203:Tottenham:Fulham",
+   "kickoff": "2026-12-03T20:00:00+00:00",
+   "league": "Premier Lig",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "selection": "2",
+   "market": "1X2",
+   "odds": 4.5,
+   "model_prob": 0.2715,
+   "market_prob": 0.1988,
+   "prob": 0.179398303,
+   "edge": -0.1927,
+   "xg_home": 1.27,
+   "xg_away": 0.95,
+   "missing_home": [],
+   "missing_away": [],
+   "commentary": ""
+  },
+  {
+   "fixture_id": "E0:20261203:Tottenham:Fulham",
+   "kickoff": "2026-12-03T20:00:00+00:00",
+   "league": "Premier Lig",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "selection": "Ü2.5",
+   "market": "OU25",
+   "odds": 1.73,
+   "model_prob": 0.3823,
+   "market_prob": 0.5443,
+   "prob": 0.544254551,
+   "edge": -0.0584,
+   "xg_home": 1.27,
+   "xg_away": 0.95,
+   "missing_home": [],
+   "missing_away": [],
+   "commentary": ""
+  },
+  {
+   "fixture_id": "E0:20261203:Tottenham:Fulham",
+   "kickoff": "2026-12-03T20:00:00+00:00",
+   "league": "Premier Lig",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "selection": "A2.5",
+   "market": "OU25",
+   "odds": 2.03,
+   "model_prob": 0.6177,
+   "market_prob": 0.4557,
+   "prob": 0.455745449,
+   "edge": -0.0748,
+   "xg_home": 1.27,
+   "xg_away": 0.95,
+   "missing_home": [],
+   "missing_away": [],
+   "commentary": ""
+  }
+ ],
+ "corners": [
+  {
+   "fixture_id": "E0:20261203:Tottenham:Fulham",
+   "league": "Premier Lig",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "beklenen_ev": 6.5598,
+   "beklenen_dep": 4.4201,
+   "beklenen_toplam": 10.6961,
+   "cizgiler": {
+    "toplam_7.5": {
+     "ust": 0.822566,
+     "alt": 0.177434,
+     "adil_ust": 1.216,
+     "adil_alt": 5.636
+    },
+    "toplam_8.5": {
+     "ust": 0.726913,
+     "alt": 0.273087,
+     "adil_ust": 1.376,
+     "adil_alt": 3.662
+    },
+    "toplam_9.5": {
+     "ust": 0.615972,
+     "alt": 0.384028,
+     "adil_ust": 1.623,
+     "adil_alt": 2.604
+    },
+    "toplam_10.5": {
+     "ust": 0.499106,
+     "alt": 0.500894,
+     "adil_ust": 2.004,
+     "adil_alt": 1.996
+    },
+    "toplam_11.5": {
+     "ust": 0.386176,
+     "alt": 0.613824,
+     "adil_ust": 2.589,
+     "adil_alt": 1.629
+    },
+    "ev_4.5": {
+     "ust": 0.733649,
+     "alt": 0.266351,
+     "adil_ust": 1.363,
+     "adil_alt": 3.754
+    },
+    "ev_5.5": {
+     "ust": 0.601666,
+     "alt": 0.398334,
+     "adil_ust": 1.662,
+     "adil_alt": 2.51
+    },
+    "dep_3.5": {
+     "ust": 0.608779,
+     "alt": 0.391221,
+     "adil_ust": 1.643,
+     "adil_alt": 2.556
+    },
+    "dep_4.5": {
+     "ust": 0.440556,
+     "alt": 0.559444,
+     "adil_ust": 2.27,
+     "adil_alt": 1.787
+    }
+   }
+  }
+ ],
+ "commentary": {}
+}
