@@ -1,0 +1,31 @@
+name: Telegram mesajı gönder
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Gönderilecek dosya (repo içinde)"
+        default: "messages/ornek.txt"
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pyyaml
+      - name: Gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FILE: ${{ inputs.file }}
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import os, yaml
+          from pathlib import Path
+          from kupon import telegram
+          cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+          telegram.send(Path(os.environ["FILE"]).read_text(encoding="utf-8"), cfg.get("telegram", {}).get("channels"))
+          PY
