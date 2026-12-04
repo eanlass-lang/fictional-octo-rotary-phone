@@ -100,6 +100,15 @@ commentary:
   youtube_channels: []
   claude_model: claude-opus-5-5
 
+# Claude'un kuponu: Claude sabah internette günün maçlarını, oranlarını ve haberlerini araştırıp
+# 2-3 maçlık kupon hazırlar (football-data listesine bağlı değil). Sonuçlar gün içinde ESPN'den işlenir.
+claude_coupon:
+  enabled: true
+  picks: "2-3"
+  max_searches: 12
+  model: claude-opus-5-5
+  effort: high
+
 # Claude yorumcu — PARA KOYMADAN deneme (data/analyst.json).
 # Her sabah maçlar için internette haber arar, kendi olasılığını verir; sonuçlar gelince
 # piyasaya karşı puanlanır. Gerçek kuponları ETKİLEMEZ.

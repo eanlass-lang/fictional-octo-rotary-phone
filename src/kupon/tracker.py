@@ -14,7 +14,7 @@ VOID = {"PST", "CANC", "ABD", "AWD", "WO"}
 FINAL = ("kazandı", "kaybetti", "kısmi kayıp", "iade")
 SINGLES = ("oyun", "odak", "value")          # tekli oynanan gruplar: kâr seçim başına hesaplanır
 NAMES = {"oyun": "💰 oyun", "odak": "⭐ odak tekli", "value": "value tekli", "ikili": "value ikili",
-         "banko": "banko", "orta": "orta", "korner": "korner"}
+         "banko": "banko", "orta": "orta", "korner": "korner", "claude": "claude kuponu"}
 
 
 def load() -> list[dict]:
@@ -28,7 +28,7 @@ def save(items: list[dict]) -> None:
 
 def record(day: str, coupons: list[Coupon]) -> None:
     # aynı gün yeniden çalışırsa üzerine yaz (korner kuponu ayrı kaydedilir)
-    items = [h for h in load() if h["day"] != day or h["coupon"] == "korner"]
+    items = [h for h in load() if h["day"] != day or h["coupon"] in ("korner", "claude")]
     for c in coupons:
         if c.picks:
             items.append({"day": day, "coupon": c.name, "total_odds": c.total_odds,

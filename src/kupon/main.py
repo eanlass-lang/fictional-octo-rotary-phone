@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import analyst, commentary, telegram, tracker
+from . import analyst, claude_coupon, commentary, telegram, tracker
 from .coupon import build_corner_coupon, build_coupons, build_focus_singles, build_play, build_value_double
 from .engine import Engine
 
@@ -100,6 +100,11 @@ def main() -> None:
         msgs.append(telegram.format_corner_message(
             day, corner_picks, corner_preds, {p.fixture_id: p.kickoff for p in picks},
             tracker.summary(coupons=("korner",))))
+    if cfg.get("claude_coupon", {}).get("enabled"):
+        print("Claude'un kuponu")
+        cmsg = claude_coupon.run(cfg, day)
+        if cmsg:
+            msgs.insert(0, cmsg)
     if fixtures and cfg.get("analyst", {}).get("enabled"):
         print("Claude yorumcu (deneme)")
         new = analyst.run(cfg, day, fixtures, odds)

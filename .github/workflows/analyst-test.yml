@@ -6,6 +6,12 @@ on:
       limit:
         description: "Kaç maç"
         default: "2"
+      which:
+        description: "analyst veya kupon"
+        default: "analyst"
+      day:
+        description: "Kupon günü (YYYY-AA-GG, boş = bugün)"
+        default: ""
 
 jobs:
   test:
@@ -20,4 +26,9 @@ jobs:
       - name: Deneme
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: PYTHONPATH=src python -m kupon.analyst --limit ${{ inputs.limit }}
+        run: |
+          if [ "${{ inputs.which }}" = "kupon" ]; then
+            PYTHONPATH=src python -m kupon.claude_coupon ${{ inputs.day }}
+          else
+            PYTHONPATH=src python -m kupon.analyst --limit ${{ inputs.limit }}
+          fi

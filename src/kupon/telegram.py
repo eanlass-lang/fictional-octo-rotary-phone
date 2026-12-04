@@ -141,7 +141,8 @@ def format_message(day: str, coupons: list[Coupon], record: str = "", stake: flo
 ICON = {"kazandı": "✅", "kaybetti": "❌", "iade": "↩️", "yarım kazandı": "🟢", "yarım kaybetti": "🟠",
         "iptal": "⛔", None: "⏳"}
 TITLES_PLAIN = {"oyun": "💰 OYNADIKLARIMIZ", "odak": "⭐ ODAK TEKLİLER", "value": "🔴 VALUE TEKLİLER", "ikili": "🎯 VALUE İKİLİ",
-                "banko": "🟢 BANKO", "orta": "🟡 ORTA", "korner": "🚩 KORNER"}
+                "banko": "🟢 BANKO", "orta": "🟡 ORTA", "korner": "🚩 KORNER",
+                "claude": "🎯 CLAUDE'UN KUPONU"}
 
 
 def format_results(items: list[dict], stake: float = 1000, money: str = "") -> str:
