@@ -85,9 +85,10 @@ def ask_claude(day: str, ccfg: dict, client=None) -> dict | None:
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": ccfg.get("max_searches", 12)}, TOOL]
     messages = [{"role": "user", "content": user}]
     for _ in range(8):
-        resp = client.messages.create(model=ccfg.get("model", "claude-opus-5-5"), max_tokens=32000,
-                                      system=system, tools=tools, messages=messages,
-                                      output_config={"effort": ccfg.get("effort", "high")})
+        with client.messages.stream(model=ccfg.get("model", "claude-opus-5-5"), max_tokens=32000,
+                                    system=system, tools=tools, messages=messages,
+                                    output_config={"effort": ccfg.get("effort", "high")}) as stream:
+            resp = stream.get_final_message()
         if resp.stop_reason == "refusal":
             return None
         call = next((b for b in resp.content if b.type == "tool_use" and b.name == "submit_coupon"), None)

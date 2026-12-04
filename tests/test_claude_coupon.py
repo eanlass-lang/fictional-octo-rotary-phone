@@ -51,11 +51,20 @@ def test_ask_claude_nudges_until_tool_call():
     class C:
         class messages:
             @staticmethod
-            def create(**kw):
+            def stream(**kw):
                 calls.append(kw)
                 if len(calls) == 1:
-                    return NS(stop_reason="end_turn", content=[NS(type="text", text="araştırdım")])
-                return NS(stop_reason="tool_use", content=[NS(type="tool_use", name="submit_coupon", input=DATA)])
+                    msg = NS(stop_reason="end_turn", content=[NS(type="text", text="araştırdım")])
+                else:
+                    msg = NS(stop_reason="tool_use", content=[NS(type="tool_use", name="submit_coupon", input=DATA)])
+
+                class S:
+                    def __enter__(self):
+                        return NS(get_final_message=lambda: msg)
+
+                    def __exit__(self, *a):
+                        return False
+                return S()
 
     assert cc.ask_claude("2026-12-04", {}, client=C()) == DATA
     assert "Cuma" in calls[0]["messages"][0]["content"]
