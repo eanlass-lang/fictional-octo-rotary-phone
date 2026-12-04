@@ -69,9 +69,9 @@ def test_format_analyst():
     m = analyst._market(ODDS)
     c = analyst._probs(FC)
     row = {"kickoff": FX.kickoff.isoformat(), "home": "Bayern", "away": "Mainz", "claude": c, "market": m,
-           "summary": "Ev sahibi formda.", "paper": analyst.paper_bet(c, m, ODDS, {})}
+           "summary": "Ev sahibi formda.", "news": ["Rakibin golcüsü sakat"], "league": "Bundesliga", "paper": analyst.paper_bet(c, m, ODDS, {})}
     msg = telegram.format_analyst("2026-12-05", [row], {"n": 0})
-    assert "MS 1" in msg and "Claude %60" in msg and "DENEME" in msg
+    assert "MS 1" in msg and "Claude %60" in msg and "Rakibin golcüsü sakat" in msg and "Ev sahibi formda" in msg
     msg = telegram.format_analyst("2026-12-05", [row | {"paper": None}],
                                   {"n": 10, "ll_claude": 0.98, "ll_market": 1.0, "bets": 4, "bets_won": 2, "profit_tl": 1250})
     assert "piyasadan iyi" in msg and "+1.250 TL" in msg

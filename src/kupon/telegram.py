@@ -229,22 +229,26 @@ def send(text: str, extra_chats: list | None = None) -> None:
 
 
 def format_analyst(day: str, new: list[dict], st: dict, stake: float = 1000) -> str:
-    """Claude yorumcu denemesi (para yok): bugünün kağıt bahisleri + birikimli karne."""
+    """Claude yorumcu: her maç için bulduğu haberler + yorumu, kağıt bahisler ve karne (para yok)."""
     e = html.escape
-    lines = [f"🧪 <b>CLAUDE YORUMCU — DENEME</b> ({day})", "<i>Para koymuyoruz, sadece ölçüyoruz.</i>", ""]
-    bets = [r for r in new if r.get("paper")]
-    if bets:
-        lines.append("<b>Kağıt üzerinde oynadıkları:</b>")
-        for r in sorted(bets, key=lambda r: r["kickoff"]):
-            p = r["paper"]
-            s = p["selection"]
-            lines.append(f"• {_time(r['kickoff'])} {e(r['home'])} - {e(r['away'])}: "
-                         f"<b>{e(sel_label(s))}</b> @ {p['odds']:.2f} "
-                         f"(Claude %{r['claude'][s] * 100:.0f} / piyasa %{r['market'][s] * 100:.0f})")
-            lines.append(f"  <i>{e(r['summary'])}</i>")
-    else:
-        lines.append(f"Bugün {len(new)} maça baktı, piyasadan belirgin farklı düşündüğü maç yok.")
-    lines.append("")
+    pct = lambda d: " · ".join(f"{k} %{d[k] * 100:.0f}" for k in ("1", "X", "2") if k in d)
+    lines = [f"🧠 <b>CLAUDE YORUMCU</b> ({day})",
+             "<i>Deneme: Claude'un kağıt üzerindeki bahislerine para koymuyoruz.</i>", ""]
+    for r in sorted(new, key=lambda r: r["kickoff"]):
+        lines.append(f"⚽ <b>{_time(r['kickoff'])} {e(r['home'])} - {e(r['away'])}</b> ({e(r.get('league', ''))})")
+        lines.append(f"Piyasa: {pct(r['market'])}")
+        lines.append(f"Claude: {pct(r['claude'])}")
+        for n in r.get("news", [])[:4]:
+            lines.append(f"• {e(n)}")
+        lines.append(f"💬 <i>{e(r['summary'])}</i>")
+        p = r.get("paper")
+        if p:
+            s_ = p["selection"]
+            lines.append(f"🎯 Kağıt bahis: <b>{e(sel_label(s_))}</b> @ {p['odds']:.2f} "
+                         f"(Claude %{r['claude'][s_] * 100:.0f} / piyasa %{r['market'][s_] * 100:.0f})")
+        lines.append("")
+    if not new:
+        lines += ["Bugün yorumlanacak maç yok.", ""]
     if st.get("n"):
         better = st["ll_claude"] < st["ll_market"]
         lines.append(f"📊 Karne: {st['n']} maç sonuçlandı · isabet "
@@ -254,5 +258,5 @@ def format_analyst(day: str, new: list[dict], st: dict, stake: float = 1000) -> 
             amount = f"{st['profit_tl']:+,}".replace(",", ".")
             lines.append(f"💵 Kağıt bahis: {st['bets']} bahis, {st['bets_won']} tuttu, {amount} TL")
     else:
-        lines.append("📊 Henüz sonuçlanan maç yok.")
+        lines.append("📊 Karne: henüz sonuçlanan maç yok.")
     return "\n".join(lines)
