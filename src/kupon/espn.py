@@ -169,3 +169,66 @@ def headlines(home: str, away: str, limit: int = 3, max_age_h: int = 72, now: da
         if len(out) >= limit:
             break
     return out
+
+
+LEAGUE_TR = {"E0": "Premier Lig", "E1": "Championship", "SP1": "La Liga", "I1": "Serie A", "D1": "Bundesliga",
+             "F1": "Ligue 1", "N1": "Eredivisie", "P1": "Liga Portugal", "T1": "Süper Lig"}
+
+
+def _dec(american: str | None) -> float | None:
+    """Amerikan oranı (+400 / -215) → ondalık oran."""
+    try:
+        a = float(str(american).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+    if a == 0:
+        return None
+    return round(1 + (a / 100 if a > 0 else 100 / -a), 2)
+
+
+def _odds(comp: dict) -> dict:
+    out = {}
+    for o in comp.get("odds", [])[:1]:
+        ml = o.get("moneyline") or {}
+        for side, key in (("home", "1"), ("draw", "X"), ("away", "2")):
+            v = _dec(((ml.get(side) or {}).get("close") or {}).get("odds"))
+            if v:
+                out[key] = v
+        tot = o.get("total") or {}
+        line = o.get("overUnder")
+        ov = _dec(((tot.get("over") or {}).get("close") or {}).get("odds"))
+        un = _dec(((tot.get("under") or {}).get("close") or {}).get("odds"))
+        if line and ov and un:
+            out[f"Ü{line}"], out[f"A{line}"] = ov, un
+    return out
+
+
+def day_fixtures(day: str, tz: str = "Europe/Istanbul") -> list[dict]:
+    """Verilen günün (yerel saat) başlamamış maçları + DraftKings oranları (varsa)."""
+    from datetime import date
+    from zoneinfo import ZoneInfo
+    zone = ZoneInfo(tz)
+    d = date.fromisoformat(day)
+    out, seen = [], set()
+    for code, slug in SLUGS.items():
+        for q in (d - timedelta(days=1), d, d + timedelta(days=1)):
+            try:
+                data = _get(f"{BASE}/{slug}/scoreboard", {"dates": f"{q:%Y%m%d}"})
+            except requests.RequestException:
+                continue
+            for e in data.get("events", []):
+                if e["id"] in seen:
+                    continue
+                try:
+                    k = datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(zone)
+                except (KeyError, ValueError):
+                    continue
+                if k.date() != d or e["status"]["type"]["name"] in VOID:
+                    continue
+                seen.add(e["id"])
+                comp = e["competitions"][0]
+                teams = {c["homeAway"]: c["team"]["displayName"] for c in comp["competitors"]}
+                out.append({"code": code, "league": LEAGUE_TR[code], "home": teams.get("home", ""),
+                            "away": teams.get("away", ""), "kickoff_tr": k.strftime("%H:%M"),
+                            "odds": _odds(comp)})
+    return sorted(out, key=lambda m: (m["kickoff_tr"], m["league"]))

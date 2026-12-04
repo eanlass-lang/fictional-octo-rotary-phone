@@ -66,5 +66,15 @@ def test_ask_claude_nudges_until_tool_call():
                         return False
                 return S()
 
-    assert cc.ask_claude("2026-12-04", {}, client=C()) == DATA
-    assert "Cuma" in calls[0]["messages"][0]["content"]
+    fx = [{"code": "T1", "league": "Süper Lig", "home": "Galatasaray", "away": "Rizespor", "kickoff_tr": "20:00",
+           "odds": {"1": 1.35, "X": 5.0, "2": 8.0}}]
+    assert cc.ask_claude("2026-12-04", {}, client=C(), fixtures=fx) == DATA
+    u = calls[0]["messages"][0]["content"]
+    assert "Cuma" in u and "Galatasaray - Rizespor" in u and "1:1.35" in u
+    assert cc.ask_claude("2026-12-04", {}, client=C(), fixtures=[])["picks"] == []
+
+
+def test_line_selections():
+    assert tracker.pick_won("Ü3.5", 2, 2) and not tracker.pick_won("Ü3.5", 2, 1)
+    assert tracker.pick_won("A1.5", 1, 0) and tracker.pick_won("Ü2.5", 2, 1)
+    assert cc.LABEL["Ü3.5"] == "3.5 Üst" and cc.LABEL["A2.5"] == "2.5 Alt"

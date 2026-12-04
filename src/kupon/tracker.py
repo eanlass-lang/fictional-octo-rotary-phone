@@ -53,6 +53,9 @@ def corner_pick_won(p: dict, hc: int, ac: int) -> bool:
 
 
 def pick_won(sel: str, hg: int, ag: int) -> bool:
+    if sel[:1] in ("Ü", "A") and sel[1:].replace(".", "", 1).isdigit():   # Ü1.5, A3.5 ...
+        line = float(sel[1:])
+        return hg + ag > line if sel[0] == "Ü" else hg + ag < line
     return {
         "1": hg > ag, "X": hg == ag, "2": hg < ag,
         "Ü2.5": hg + ag >= 3, "A2.5": hg + ag <= 2,
