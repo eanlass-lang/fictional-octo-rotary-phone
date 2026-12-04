@@ -18,14 +18,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Bugün zaten çalıştı mı?
+        id: guard
+        run: |
+          git pull -q --rebase || true
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/daily/$(TZ=Europe/Istanbul date +%F).json" ]; then
+            echo "Bugünün kuponu elle zaten üretildi; tekrar gönderilmiyor."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements.txt
+        if: steps.guard.outputs.skip != 'true'
 
       - name: Veri önbelleğini geri yükle
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -35,6 +47,7 @@ jobs:
           restore-keys: data-cache-
 
       - name: Kuponu üret ve gönder
+        if: steps.guard.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -42,6 +55,7 @@ jobs:
         run: PYTHONPATH=src python -m kupon.main
 
       - name: Geçmişi kaydet
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "kupon-bot"
           git config user.email "kupon-bot@users.noreply.github.com"
