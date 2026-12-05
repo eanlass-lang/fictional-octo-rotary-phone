@@ -328,7 +328,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "4-1",
+    "return": 1.81
    },
    {
     "fixture_id": "T1:20261205:Buyuksehyr:Fenerbahce",
@@ -387,7 +389,7 @@
   "day": "2026-12-05",
   "coupon": "korner",
   "total_odds": 1.47,
-  "status": "bekliyor",
+  "status": "kaybetti",
   "picks": [
    {
     "scope": "dep",
@@ -401,7 +403,10 @@
     "home": "Nacional",
     "away": "Benfica",
     "kickoff": "2026-12-05T15:30:00+00:00",
-    "result": null
+    "result": "kazandı",
+    "score": "0-4",
+    "corners": "2-4",
+    "return": 1.1
    },
    {
     "scope": "ev",
@@ -415,7 +420,10 @@
     "home": "Cardiff",
     "away": "Lincoln",
     "kickoff": "2026-12-05T15:00:00+00:00",
-    "result": null
+    "result": "kaybetti",
+    "score": "3-2",
+    "corners": "2-9",
+    "return": 0.0
    },
    {
     "scope": "dep",
