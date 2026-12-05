@@ -34,7 +34,7 @@
   "day": "2026-12-05",
   "coupon": "oyun",
   "total_odds": 4.4,
-  "status": "bekliyor",
+  "status": "iade",
   "picks": [
    {
     "fixture_id": "D1:20261205:Leverkusen:M'gladbach",
@@ -120,15 +120,18 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "2-1",
+    "return": 1.41
    }
-  ]
+  ],
+  "settled_return": 4.0
  },
  {
   "day": "2026-12-05",
   "coupon": "odak",
   "total_odds": 4.4,
-  "status": "bekliyor",
+  "status": "iade",
   "picks": [
    {
     "fixture_id": "D1:20261205:Leverkusen:M'gladbach",
@@ -214,9 +217,12 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "2-1",
+    "return": 1.41
    }
-  ]
+  ],
+  "settled_return": 4.0
  },
  {
   "day": "2026-12-05",

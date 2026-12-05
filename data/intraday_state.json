@@ -8,13 +8,16 @@
   "E1:20261205:Cardiff:Lincoln",
   "P1:20261205:Nacional:Benfica",
   "T1:20261205:Buyuksehyr:Fenerbahce",
-  "D1:20261205:Ein Frankfurt:Werder Bremen"
+  "D1:20261205:Ein Frankfurt:Werder Bremen",
+  "P1:20261205:Sp Braga:Arouca"
  ],
  "reported": [
   "2026-12-03:orta",
   "2026-12-05:value",
   "2026-12-05:claude",
   "2026-12-05:korner",
-  "2026-12-05:orta"
+  "2026-12-05:orta",
+  "2026-12-05:oyun",
+  "2026-12-05:odak"
  ]
 }
