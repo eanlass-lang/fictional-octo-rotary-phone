@@ -1,0 +1,799 @@
+[
+ {
+  "day": "2026-12-05",
+  "fixture_id": "T1:20261205:Konyaspor:Gaziantep",
+  "league": "Süper Lig",
+  "home": "Konyaspor",
+  "away": "Gaziantep",
+  "kickoff": "2026-12-05T10:30:00+00:00",
+  "odds": {
+   "1": 1.87,
+   "X": 3.51,
+   "2": 3.75,
+   "Ü2.5": 1.8,
+   "A2.5": 1.93
+  },
+  "market": {
+   "1": 0.5066,
+   "X": 0.2556,
+   "2": 0.2379,
+   "Ü2.5": 0.5194,
+   "A2.5": 0.4806
+  },
+  "claude": {
+   "1": 0.52,
+   "X": 0.25,
+   "2": 0.23,
+   "Ü2.5": 0.51,
+   "A2.5": 0.49
+  },
+  "confidence": "düşük",
+  "news": [
+   "Konyaspor'da cezalı oyuncu yok; ligde ve kupada üst üste galibiyetlerle moralli",
+   "Gaziantep FK'de Fuat, Sylla ve Stewart sakat; Kulasin ve Burak Enes Yıkıcı da eksik",
+   "Konyaspor 11 puanla 15. sırada, evinde Gaziantep'e karşı 3 maçlık galibiyet serisinde ve bu maçlarda gol yemedi",
+   "Gaziantep teknik direktörü Volkan Demirel"
+  ],
+  "summary": "Gaziantep'te birkaç eksik oyuncu var, Konyaspor da formda. Bu yüzden ev sahibine hafif bir artı verdim ama piyasanın bu bilgileri büyük ölçüde fiyatladığını düşünüyorum ve tahminim piyasaya yakın.",
+  "paper": null,
+  "cost_usd": 0.2642,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "T1:20261205:Amedspor:Alanyaspor",
+  "league": "Süper Lig",
+  "home": "Amedspor",
+  "away": "Alanyaspor",
+  "kickoff": "2026-12-05T13:00:00+00:00",
+  "odds": {
+   "1": 1.5,
+   "X": 4.1,
+   "2": 5.7,
+   "Ü2.5": 1.74,
+   "A2.5": 1.99
+  },
+  "market": {
+   "1": 0.6404,
+   "X": 0.212,
+   "2": 0.1476,
+   "Ü2.5": 0.5375,
+   "A2.5": 0.4625
+  },
+  "claude": {
+   "1": 0.645,
+   "X": 0.21,
+   "2": 0.145,
+   "Ü2.5": 0.54,
+   "A2.5": 0.46
+  },
+  "confidence": "düşük",
+  "news": [
+   "Amedspor 26 puanla zirve takibinde, iç sahada oynuyor",
+   "Amedspor'da Krasniqi ve Ali Turap Bülbül yok; Dellova sakatlığı atlattı, Ballet cezadan dönüyor",
+   "Alanyaspor'da Aliti, Elia ve Nuno Lima eksik",
+   "Alanyaspor son 7 haftada kötü gidişte"
+  ],
+  "summary": "Amedspor formda ve iç sahada; Alanyaspor'un savunma eksikleri ve kötü gidişi piyasanın ev sahibi favoriliğini destekliyor. Piyasa bunları büyük ölçüde fiyatlamış olduğundan tahminim piyasaya çok yakın.",
+  "paper": null,
+  "cost_usd": 0.1589,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "D1:20261205:Augsburg:FC Koln",
+  "league": "Bundesliga",
+  "home": "Augsburg",
+  "away": "FC Koln",
+  "kickoff": "2026-12-05T14:30:00+00:00",
+  "odds": {
+   "1": 2.0,
+   "X": 3.9,
+   "2": 3.21,
+   "Ü2.5": 1.42,
+   "A2.5": 2.74
+  },
+  "market": {
+   "1": 0.4775,
+   "X": 0.2342,
+   "2": 0.2883,
+   "Ü2.5": 0.6758,
+   "A2.5": 0.3242
+  },
+  "claude": {
+   "1": 0.49,
+   "X": 0.235,
+   "2": 0.275,
+   "Ü2.5": 0.67,
+   "A2.5": 0.33
+  },
+  "confidence": "düşük",
+  "news": [
+   "Köln kupada Kiel'e 2-5 yenildi",
+   "Köln'de çok eksik var: Skhiri, Dallinga, Castro-Montes, van den Berg, Rondic, Hübers; Schmied yıl sonuna kadar yok",
+   "Augsburg kupada Bochum'la oynadı, rotasyon sınırlı; Banks yok, birkaç oyuncu sınırda",
+   "Augsburg 8. sırada 15 puan, Köln 10. sırada 13 puan"
+  ],
+  "summary": "Köln'ün savunmadaki uzun sakatlık listesi ve kupadaki 2-5'lik yenilgisi ev sahibine küçük bir avantaj veriyor. Ancak bu bilgilerin büyük kısmı piyasada zaten fiyatlanmış durumda, bu yüzden tahmin piyasaya yakın kaldı.",
+  "paper": null,
+  "cost_usd": 0.1581,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "D1:20261205:Freiburg:Hoffenheim",
+  "league": "Bundesliga",
+  "home": "Freiburg",
+  "away": "Hoffenheim",
+  "kickoff": "2026-12-05T14:30:00+00:00",
+  "odds": {
+   "1": 1.82,
+   "X": 3.93,
+   "2": 3.78,
+   "Ü2.5": 1.5,
+   "A2.5": 2.51
+  },
+  "market": {
+   "1": 0.5272,
+   "X": 0.2315,
+   "2": 0.2413,
+   "Ü2.5": 0.6386,
+   "A2.5": 0.3614
+  },
+  "claude": {
+   "1": 0.55,
+   "X": 0.225,
+   "2": 0.225,
+   "Ü2.5": 0.65,
+   "A2.5": 0.35
+  },
+  "confidence": "düşük",
+  "news": [
+   "Hoffenheim'da Kabak ve Rots kırmızı kart cezalı; Hajdari, Hranac, De Cat, Gendrey ve Burger sakat, savunmada ciddi eksik var",
+   "Freiburg ligde 3. sırada ve hafta içi kupa maçını kazandı; Hoffenheim 15. sırada, ilk 11 maçın 7'sini kaybetti",
+   "Freiburg'da Muslija yok, Scherhant'ın durumu şüpheli; Matanović formda"
+  ],
+  "summary": "Hoffenheim savunmasındaki büyük eksikler ve kötü form Freiburg'u biraz daha favori yapıyor. Ancak bu bilgiler büyük ölçüde fiyatlanmış durumda, bu yüzden piyasadan sadece hafif ayrıldım.",
+  "paper": null,
+  "cost_usd": 0.1646,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "D1:20261205:Leverkusen:M'gladbach",
+  "league": "Bundesliga",
+  "home": "Leverkusen",
+  "away": "M'gladbach",
+  "kickoff": "2026-12-05T14:30:00+00:00",
+  "odds": {
+   "1": 1.29,
+   "X": 6.13,
+   "2": 7.95,
+   "Ü2.5": 1.29,
+   "A2.5": 3.45
+  },
+  "market": {
+   "1": 0.7575,
+   "X": 0.1384,
+   "2": 0.1042,
+   "Ü2.5": 0.7512,
+   "A2.5": 0.2488
+  },
+  "claude": {
+   "1": 0.73,
+   "X": 0.155,
+   "2": 0.115,
+   "Ü2.5": 0.74,
+   "A2.5": 0.26
+  },
+  "confidence": "düşük",
+  "news": [
+   "Leverkusen'de yalnızca Andrich ve Terrier yok; Martinez, Kofane ve Doué ile rotasyon sinyali verdi",
+   "Leverkusen kupadan elendi, iç sahada son 4 maçın 3'ünü kaybetti",
+   "Gladbach'ta Hack, Hashioka, Ullrich, Leopold ve Leszczynski eksik; ligin en çok gol yiyen takımı (11 maçta 29 gol)",
+   "Gladbach 13 maçtır Leverkusen'i yenemiyor"
+  ],
+  "summary": "Gladbach'ın eksikleri ve zayıf savunması Leverkusen'i net favori yapıyor, ancak ev sahibinin iç sahadaki kötü formu ve rotasyon ihtimali piyasadan hafifçe aşağı inmeyi haklı kılıyor. Gol beklentisi yüksek, piyasaya yakın kalındı.",
+  "paper": null,
+  "cost_usd": 0.2218,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "D1:20261205:RB Leipzig:Mainz",
+  "league": "Bundesliga",
+  "home": "RB Leipzig",
+  "away": "Mainz",
+  "kickoff": "2026-12-05T14:30:00+00:00",
+  "odds": {
+   "1": 1.51,
+   "X": 4.77,
+   "2": 5.08,
+   "Ü2.5": 1.3,
+   "A2.5": 3.37
+  },
+  "market": {
+   "1": 0.6412,
+   "X": 0.1855,
+   "2": 0.1733,
+   "Ü2.5": 0.7447,
+   "A2.5": 0.2553
+  },
+  "claude": {
+   "1": 0.64,
+   "X": 0.185,
+   "2": 0.175,
+   "Ü2.5": 0.75,
+   "A2.5": 0.25
+  },
+  "confidence": "düşük",
+  "news": [
+   "Leipzig bu sezon içeride 5/5 galibiyet aldı ve ligin en golcü takımı",
+   "Leipzig'de Guiu ve Ouedraogo sakat; ikisi de kilit eksik değil",
+   "Mainz'da Kohr ve Potulski yok, Mwene şüpheli; Mainz 10 maçta yalnızca 1 kez gol yemedi"
+  ],
+  "summary": "Leipzig iç sahada kusursuz ve hücumda ligin en iyisi, Mainz ise savunmada zorlanıyor ve Kohr ile Potulski'den yoksun. Bu bilgiler zaten fiyatlanmış göründüğü için piyasaya yakın kalıyorum.",
+  "paper": null,
+  "cost_usd": 0.1519,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "D1:20261205:Union Berlin:Hamburg",
+  "league": "Bundesliga",
+  "home": "Union Berlin",
+  "away": "Hamburg",
+  "kickoff": "2026-12-05T14:30:00+00:00",
+  "odds": {
+   "1": 2.42,
+   "X": 3.37,
+   "2": 2.79,
+   "Ü2.5": 1.79,
+   "A2.5": 1.96
+  },
+  "market": {
+   "1": 0.3903,
+   "X": 0.2743,
+   "2": 0.3354,
+   "Ü2.5": 0.5251,
+   "A2.5": 0.4749
+  },
+  "claude": {
+   "1": 0.39,
+   "X": 0.285,
+   "2": 0.325,
+   "Ü2.5": 0.49,
+   "A2.5": 0.51
+  },
+  "confidence": "düşük",
+  "news": [
+   "Union'da Khedira, Uduokhai, Juranović eksik; Nsoki ve Skov şüpheli",
+   "HSV'de Remberg (çapraz bağ), Poulsen, Nadir, Muheim yok",
+   "Önizlemeler düşük skor bekliyor; Union bu sezon az gol atıyor",
+   "HSV son 6 deplasmanın 5'ini kaybetmiş"
+  ],
+  "summary": "İki tarafta da sakatlıklar var ve piyasa bunları büyük ölçüde fiyatlamış durumda. Düşük skorlu maç beklentisi nedeniyle beraberliği ve 2.5 altını hafifçe yukarı çektim.",
+  "paper": null,
+  "cost_usd": 0.1529,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "T1:20261205:Buyuksehyr:Fenerbahce",
+  "league": "Süper Lig",
+  "home": "Buyuksehyr",
+  "away": "Fenerbahce",
+  "kickoff": "2026-12-05T16:00:00+00:00",
+  "odds": {
+   "1": 3.43,
+   "X": 3.91,
+   "2": 1.86,
+   "Ü2.5": 1.45,
+   "A2.5": 2.58
+  },
+  "market": {
+   "1": 0.2624,
+   "X": 0.2277,
+   "2": 0.5099,
+   "Ü2.5": 0.6572,
+   "A2.5": 0.3428
+  },
+  "claude": {
+   "1": 0.25,
+   "X": 0.225,
+   "2": 0.525,
+   "Ü2.5": 0.67,
+   "A2.5": 0.33
+  },
+  "confidence": "düşük",
+  "news": [
+   "Başakşehir'de stoperler Hamza Güreler, Emin Bayram ile Operi, Fayzullaev ve Yusuf Sarı sakat; Ousseynou Ba'nın yetişmesi zor",
+   "Fenerbahçe'de tek eksik Asensio; Oppong ve Ake hazır",
+   "Fenerbahçe'nin Başakşehir'e karşı 9 maçlık yenilmezlik serisi var"
+  ],
+  "summary": "Başakşehir'in savunma merkezindeki eksikler Fenerbahçe'yi ve gollü bir maçı hafifçe destekliyor. Eksikler büyük ölçüde fiyatlanmış olduğundan piyasaya yakın kalındı.",
+  "paper": null,
+  "cost_usd": 0.1514,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "D1:20261205:Ein Frankfurt:Werder Bremen",
+  "league": "Bundesliga",
+  "home": "Ein Frankfurt",
+  "away": "Werder Bremen",
+  "kickoff": "2026-12-05T17:30:00+00:00",
+  "odds": {
+   "1": 2.04,
+   "X": 3.87,
+   "2": 3.12,
+   "Ü2.5": 1.41,
+   "A2.5": 2.8
+  },
+  "market": {
+   "1": 0.4672,
+   "X": 0.2359,
+   "2": 0.2969,
+   "Ü2.5": 0.6822,
+   "A2.5": 0.3178
+  },
+  "claude": {
+   "1": 0.47,
+   "X": 0.235,
+   "2": 0.295,
+   "Ü2.5": 0.67,
+   "A2.5": 0.33
+  },
+  "confidence": "düşük",
+  "news": [
+   "Frankfurt evinde üst üste 3 lig maçı kazandı, 4. galibiyetin peşinde",
+   "Bremen'de Agu, Stage, Musah, Alvero, Ndiaye ve Topp sakat; Grüll kadroya dönüyor",
+   "Frankfurt'ta Doan bilek sakatlığı nedeniyle muhtemelen yok",
+   "Maç Avrupa yarışında 'altı puanlık' bir mücadele olarak görülüyor"
+  ],
+  "summary": "İki takımın da kadro eksikleri var (Bremen'de çok sayıda sakat, Frankfurt'ta Doan yok). Bunlar biliniyor ve büyük ölçüde fiyatlanmış durumda, bu yüzden piyasaya yakın kaldım.",
+  "paper": null,
+  "cost_usd": 0.2134,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E0:20261205:Chelsea:Liverpool",
+  "league": "Premier Lig",
+  "home": "Chelsea",
+  "away": "Liverpool",
+  "kickoff": "2026-12-05T12:30:00+00:00",
+  "odds": {
+   "1": 3.26,
+   "X": 3.79,
+   "2": 2.03,
+   "Ü2.5": 1.48,
+   "A2.5": 2.56
+  },
+  "market": {
+   "1": 0.2853,
+   "X": 0.2431,
+   "2": 0.4716,
+   "Ü2.5": 0.6474,
+   "A2.5": 0.3526
+  },
+  "claude": {
+   "1": 0.29,
+   "X": 0.245,
+   "2": 0.465,
+   "Ü2.5": 0.64,
+   "A2.5": 0.36
+  },
+  "confidence": "düşük",
+  "news": [
+   "Chelsea'da Reece James, Lacroix, Hato ve João Pedro yok; Gittens dönüyor",
+   "Liverpool'da yeni sakatlık yok; Gakpo ve Gravenberch hâlâ yok",
+   "İki takım da 2 Aralık'ta oynadı, aradan yalnızca yaklaşık 63 saat geçti; rotasyon bekleniyor",
+   "Chelsea 19 puanla 9. sırada, Alonso eleştiri altında"
+  ],
+  "summary": "Sakatlıklar ve formla ilgili bilgiler herkesin bildiği şeyler, piyasa bunları zaten fiyatlamış görünüyor. Kısa dinlenme süresinden doğan rotasyon iki takım için de geçerli, bu yüzden piyasaya yakın kaldım.",
+  "paper": null,
+  "cost_usd": 0.1869,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E1:20261205:Bolton:Blackburn",
+  "league": "Championship",
+  "home": "Bolton",
+  "away": "Blackburn",
+  "kickoff": "2026-12-05T12:30:00+00:00",
+  "odds": {
+   "1": 2.31,
+   "X": 3.56,
+   "2": 2.84,
+   "Ü2.5": 1.67,
+   "A2.5": 2.12
+  },
+  "market": {
+   "1": 0.4108,
+   "X": 0.2594,
+   "2": 0.3298,
+   "Ü2.5": 0.5658,
+   "A2.5": 0.4342
+  },
+  "claude": {
+   "1": 0.39,
+   "X": 0.26,
+   "2": 0.35,
+   "Ü2.5": 0.58,
+   "A2.5": 0.42
+  },
+  "confidence": "düşük",
+  "news": [
+   "Bolton 15. sırada (21 puan), Blackburn 9. (28 puan), play-off'a 1 puan uzakta",
+   "Bolton evinde 9 lig maçında 6 yenilgi aldı, savunması ligin en kötülerinden",
+   "Bolton maçlarında maç başı 3,4 gol ortalaması var; Gudjohnsen 11 golle Blackburn'ün golcüsü",
+   "İki takım da son maçlarında sürekli gol attı (7 ve 6 maç)"
+  ],
+  "summary": "Bolton'ın evdeki zayıf formu ve Blackburn'ün daha iyi lig sıralaması nedeniyle olasılıkları hafifçe deplasman lehine kaydırdım. İki takımın da çok gollü maçlar oynaması 2.5 üstü biraz destekliyor.",
+  "paper": null,
+  "cost_usd": 0.1784,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E1:20261205:Bristol City:Swansea",
+  "league": "Championship",
+  "home": "Bristol City",
+  "away": "Swansea",
+  "kickoff": "2026-12-05T12:30:00+00:00",
+  "odds": {
+   "1": 2.63,
+   "X": 3.38,
+   "2": 2.56,
+   "Ü2.5": 1.86,
+   "A2.5": 1.87
+  },
+  "market": {
+   "1": 0.3578,
+   "X": 0.274,
+   "2": 0.3682,
+   "Ü2.5": 0.5015,
+   "A2.5": 0.4985
+  },
+  "claude": {
+   "1": 0.34,
+   "X": 0.27,
+   "2": 0.39,
+   "Ü2.5": 0.51,
+   "A2.5": 0.49
+  },
+  "confidence": "düşük",
+  "news": [
+   "Bristol City'de stoperler Atkinson sakat, Eissat cezalı; McNally ise şüpheli",
+   "Bristol City 17. sırada (19 puan) ve son 5 maçın 4'ünü kaybetti",
+   "Swansea 7. sırada (30 puan), Freyr Alexandersson ilk maçına çıkıyor; Stamenic dönüyor, Idah ise sakat"
+  ],
+  "summary": "Bristol'ün savunmadaki eksikleri ve kötü formu Swansea'yi hafif öne çıkarıyor. Ancak piyasa bunu büyük ölçüde fiyatlamış durumda; yeni teknik direktörün etkisi de belirsiz olduğundan piyasadan sadece biraz sapıyorum.",
+  "paper": null,
+  "cost_usd": 0.2633,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E1:20261205:Middlesbrough:Derby",
+  "league": "Championship",
+  "home": "Middlesbrough",
+  "away": "Derby",
+  "kickoff": "2026-12-05T12:30:00+00:00",
+  "odds": {
+   "1": 1.23,
+   "X": 6.2,
+   "2": 10.27,
+   "Ü2.5": 1.42,
+   "A2.5": 2.73
+  },
+  "market": {
+   "1": 0.7941,
+   "X": 0.1311,
+   "2": 0.0748,
+   "Ü2.5": 0.6752,
+   "A2.5": 0.3248
+  },
+  "claude": {
+   "1": 0.78,
+   "X": 0.135,
+   "2": 0.085,
+   "Ü2.5": 0.66,
+   "A2.5": 0.34
+  },
+  "confidence": "düşük",
+  "news": [
+   "Middlesbrough lider (averajla), son maçta Southampton'a 2-0 yenildi",
+   "Derby ligin sonuncusu, güvenli bölgenin 5 puan gerisinde, sezonda sadece birkaç galibiyet",
+   "Middlesbrough 4-2-3-1'e dönüyor; McGree on numarada, Lankshear forvette",
+   "Derby'de Szmodics sakatlıktan döndü"
+  ],
+  "summary": "Lider ile sonuncunun karşılaşmasında piyasanın ağır ev sahibi favoriliği bulunan bilgilerle uyumlu. Piyasadan sapmayı gerektiren yeni bir bilgi bulamadım.",
+  "paper": null,
+  "cost_usd": 0.1164,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E1:20261205:Watford:Millwall",
+  "league": "Championship",
+  "home": "Watford",
+  "away": "Millwall",
+  "kickoff": "2026-12-05T12:30:00+00:00",
+  "odds": {
+   "1": 2.89,
+   "X": 3.43,
+   "2": 2.32,
+   "Ü2.5": 1.79,
+   "A2.5": 1.96
+  },
+  "market": {
+   "1": 0.3229,
+   "X": 0.2691,
+   "2": 0.408,
+   "Ü2.5": 0.5251,
+   "A2.5": 0.4749
+  },
+  "claude": {
+   "1": 0.34,
+   "X": 0.29,
+   "2": 0.37,
+   "Ü2.5": 0.47,
+   "A2.5": 0.53
+  },
+  "confidence": "düşük",
+  "news": [
+   "Millwall üst üste 5 maç kaybetti ve son 5 maçın 4'ünde gol atamadı",
+   "Watford son 4 maçta gol atamadı, ligin en az gol atan takımı (13); yeni hoca Iordanescu ilk maçta 0-0",
+   "Watford'da Zemura ve Pollock cezadan dönüyor, Payero cezalı, Bove şüpheli; Baah sakatlıktan döndü"
+  ],
+  "summary": "İki takım da kötü formda ve gol bulmakta zorlanıyor; Millwall'un 5 maçlık mağlubiyet serisi deplasman favoriliğini biraz zayıflatıyor. Beraberlik ve alt yönüne hafif kaydırdım.",
+  "paper": {
+   "selection": "A2.5",
+   "odds": 1.96,
+   "ev": 0.0388,
+   "prob": 0.53
+  },
+  "cost_usd": 0.1258,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "SP1:20261205:Santander:La Coruna",
+  "league": "La Liga",
+  "home": "Santander",
+  "away": "La Coruna",
+  "kickoff": "2026-12-05T13:00:00+00:00",
+  "odds": {
+   "1": 2.3,
+   "X": 3.71,
+   "2": 2.77,
+   "Ü2.5": 1.49,
+   "A2.5": 2.5
+  },
+  "market": {
+   "1": 0.4128,
+   "X": 0.2484,
+   "2": 0.3388,
+   "Ü2.5": 0.6406,
+   "A2.5": 0.3594
+  },
+  "claude": {
+   "1": 0.42,
+   "X": 0.245,
+   "2": 0.335,
+   "Ü2.5": 0.65,
+   "A2.5": 0.35
+  },
+  "confidence": "düşük",
+  "news": [
+   "Racing 7. sırada ama 33 golle ligin en çok gol yiyen takımı",
+   "Racing'de Mantilla, Gueye, Andrés Martín, Pablo García sakat",
+   "Dépor 13. sırada, son iki maçını kaybetti; Ede ve Noé Carrillo yok",
+   "Dépor hafta içi Portugalete karşısında kupada zorlanarak tur atladı"
+  ],
+  "summary": "Racing evinde güçlü ama savunması çok gol yiyor, Dépor ise kötü formda; piyasayı kaymaya zorlayacak yeni bir bilgi yok. Racing'in yediği gol sayısı yüzünden 2.5 üst tarafı hafif destekleniyor.",
+  "paper": null,
+  "cost_usd": 0.1485,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "I1:20261205:Monza:Como",
+  "league": "Serie A",
+  "home": "Monza",
+  "away": "Como",
+  "kickoff": "2026-12-05T14:00:00+00:00",
+  "odds": {
+   "1": 7.02,
+   "X": 4.92,
+   "2": 1.39,
+   "Ü2.5": 1.49,
+   "A2.5": 2.53
+  },
+  "market": {
+   "1": 0.1214,
+   "X": 0.1783,
+   "2": 0.7002,
+   "Ü2.5": 0.6427,
+   "A2.5": 0.3573
+  },
+  "claude": {
+   "1": 0.13,
+   "X": 0.185,
+   "2": 0.685,
+   "Ü2.5": 0.63,
+   "A2.5": 0.37
+  },
+  "confidence": "düşük",
+  "news": [
+   "Como'da Kean, Rodriguez ve Milla yok; Valle'nin durumu belirsiz",
+   "Como, kupada Cremonese'ye yenildikten sonra bu maça çıkıyor",
+   "Monza'da yalnızca Ngonge eksik; Varela forvette oynayacak",
+   "Monza kalesinde Thiam mı Tornqvist mi oynayacak, henüz belli değil"
+  ],
+  "summary": "Como'nun eksikleri bilinen haberler ve piyasa bunları büyük ölçüde fiyatlamış durumda. Kupa maçının yorgunluğu ve derbi havası nedeniyle tahmini piyasaya göre ev sahibi ve beraberlik yönüne çok az kaydırdım.",
+  "paper": null,
+  "cost_usd": 0.1529,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E0:20261205:Aston Villa:Crystal Palace",
+  "league": "Premier Lig",
+  "home": "Aston Villa",
+  "away": "Crystal Palace",
+  "kickoff": "2026-12-05T15:00:00+00:00",
+  "odds": {
+   "1": 1.67,
+   "X": 4.09,
+   "2": 4.58,
+   "Ü2.5": 1.55,
+   "A2.5": 2.36
+  },
+  "market": {
+   "1": 0.5792,
+   "X": 0.2231,
+   "2": 0.1978,
+   "Ü2.5": 0.6146,
+   "A2.5": 0.3854
+  },
+  "claude": {
+   "1": 0.57,
+   "X": 0.23,
+   "2": 0.2,
+   "Ü2.5": 0.6,
+   "A2.5": 0.4
+  },
+  "confidence": "düşük",
+  "news": [
+   "Aston Villa'da Amadou Onana sakat (Goal önizlemesi)",
+   "Crystal Palace'ta Riad, Sarr ve Tomiyasu sakat olarak listelendi",
+   "Bulunan önizleme kaynağı güvenilir görünmüyor, piyasadan sapmak için yeterli bilgi yok"
+  ],
+  "summary": "Sakatlıklar iki taraf için de dengeli görünüyor ve piyasa bunları büyük olasılıkla fiyatlamış durumda. Somut yeni bir bilgi olmadığından tahmin piyasa olasılıklarına yakın tutuldu.",
+  "paper": null,
+  "cost_usd": 0.2262,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E0:20261205:Bournemouth:Hull",
+  "league": "Premier Lig",
+  "home": "Bournemouth",
+  "away": "Hull",
+  "kickoff": "2026-12-05T15:00:00+00:00",
+  "odds": {
+   "1": 1.38,
+   "X": 4.92,
+   "2": 7.28,
+   "Ü2.5": 1.59,
+   "A2.5": 2.25
+  },
+  "market": {
+   "1": 0.7055,
+   "X": 0.178,
+   "2": 0.1165,
+   "Ü2.5": 0.5957,
+   "A2.5": 0.4043
+  },
+  "claude": {
+   "1": 0.71,
+   "X": 0.175,
+   "2": 0.115,
+   "Ü2.5": 0.59,
+   "A2.5": 0.41
+  },
+  "confidence": "düşük",
+  "news": [
+   "Hull'da 6 gollü golcü McBurnie cezalı; Iroegbunam, Matazo, Morita, Targett sakat",
+   "Bournemouth'ta Kluivert cezadan, Tavernier hastalıktan dönüyor",
+   "Bournemouth'ta sağ bekler Araujo ve Juanlu sakat, Adam Smith oynayacak"
+  ],
+  "summary": "Hull'un eksik listesi kalabalık ve golcüsü cezalı, Bournemouth ise önemli oyuncularını geri alıyor; ancak bu bilgiler büyük ölçüde fiyatlanmış görünüyor. Piyasaya çok yakın, hafif ev sahibi eğilimli tahmin.",
+  "paper": null,
+  "cost_usd": 0.1344,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E0:20261205:Leeds:Ipswich",
+  "league": "Premier Lig",
+  "home": "Leeds",
+  "away": "Ipswich",
+  "kickoff": "2026-12-05T15:00:00+00:00",
+  "odds": {
+   "1": 1.44,
+   "X": 4.62,
+   "2": 6.57,
+   "Ü2.5": 1.67,
+   "A2.5": 2.12
+  },
+  "market": {
+   "1": 0.6754,
+   "X": 0.1927,
+   "2": 0.1319,
+   "Ü2.5": 0.5658,
+   "A2.5": 0.4342
+  },
+  "claude": {
+   "1": 0.665,
+   "X": 0.195,
+   "2": 0.14,
+   "Ü2.5": 0.57,
+   "A2.5": 0.43
+  },
+  "confidence": "düşük",
+  "news": [
+   "Leeds'te yalnızca Mateo Joseph (ACL) yok; Gudmundsson dönebilir",
+   "Ipswich'te Jack Taylor sakat",
+   "Ipswich son 5 ligde galibiyetsiz, her maçta 2 gol yedi; Coventry'ye 2-0 kaybetti",
+   "Leeds ilk yarıda, Ipswich 16. sırada"
+  ],
+  "summary": "Leeds'in kadrosu neredeyse tam, Ipswich ise formsuz ve savunmada zorlanıyor. Bu durum piyasaya zaten yansımış, bu yüzden tahmin piyasaya yakın tutuldu.",
+  "paper": null,
+  "cost_usd": 0.1199,
+  "result": null
+ },
+ {
+  "day": "2026-12-05",
+  "fixture_id": "E0:20261205:Man United:Coventry",
+  "league": "Premier Lig",
+  "home": "Man United",
+  "away": "Coventry",
+  "kickoff": "2026-12-05T15:00:00+00:00",
+  "odds": {
+   "1": 1.52,
+   "X": 4.53,
+   "2": 5.48,
+   "Ü2.5": 1.45,
+   "A2.5": 2.63
+  },
+  "market": {
+   "1": 0.6391,
+   "X": 0.1988,
+   "2": 0.1622,
+   "Ü2.5": 0.6604,
+   "A2.5": 0.3396
+  },
+  "claude": {
+   "1": 0.62,
+   "X": 0.205,
+   "2": 0.175,
+   "Ü2.5": 0.64,
+   "A2.5": 0.36
+  },
+  "confidence": "düşük",
+  "news": [
+   "United'da Baleba, Ugarte, Rashford ve Šeško sakat; Mazraoui ve Lacey hastalık nedeniyle şüpheli",
+   "United 19. sırada, 11 lig maçıdır kazanamıyor ve 13 maçtır gol yemeden bitiremiyor",
+   "Coventry'de Haji Wright yok; deplasmanda 6 maçta yalnızca 3 gol attılar"
+  ],
+  "summary": "United'ın kötü gidişi ve sakatlıkları piyasada büyük ölçüde fiyatlanmış durumda, Coventry'nin deplasmandaki gol sıkıntısı ise bunu kısmen dengeliyor. Bu yüzden piyasaya yakın kaldım ve Coventry tarafına çok az kaydırdım.",
+  "paper": null,
+  "cost_usd": 0.1625,
+  "result": null
+ }
+]
