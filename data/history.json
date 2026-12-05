@@ -54,7 +54,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "3-1",
+    "return": 1.29
    },
    {
     "fixture_id": "D1:20261205:RB Leipzig:Mainz",
@@ -74,7 +76,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "1-3",
+    "return": 1.3
    },
    {
     "fixture_id": "T1:20261205:Buyuksehyr:Fenerbahce",
@@ -142,7 +146,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "3-1",
+    "return": 1.29
    },
    {
     "fixture_id": "D1:20261205:RB Leipzig:Mainz",
@@ -162,7 +168,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "1-3",
+    "return": 1.3
    },
    {
     "fixture_id": "T1:20261205:Buyuksehyr:Fenerbahce",
@@ -250,7 +258,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "3-1",
+    "return": 1.29
    },
    {
     "fixture_id": "F1:20261205:Lens:Le Havre",
@@ -469,7 +479,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "Leverkusen 22 puanla 5. sırada, zirvenin 2 puan gerisinde. Gladbach 11 maçta 5 puanla son sırada, 4 maçtır kazanamıyor ve ilk 6 deplasmandan 4 puan topladı. Risk: Leverkusen 11 maçta 18 gol yedi, savunması sağlam değil.",
-    "result": null
+    "result": "kazandı",
+    "score": "3-1",
+    "return": 1.29
    },
    {
     "fixture_id": "F1:20261205:Lens:Le Havre AC",
