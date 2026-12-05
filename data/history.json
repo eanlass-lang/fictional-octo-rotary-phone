@@ -455,7 +455,10 @@
     "home": "Sp Braga",
     "away": "Arouca",
     "kickoff": "2026-12-05T20:30:00+00:00",
-    "result": null
+    "result": "kazandı",
+    "score": "3-2",
+    "corners": "7-3",
+    "return": 1.17
    }
   ]
  },
