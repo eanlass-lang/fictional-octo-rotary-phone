@@ -2,9 +2,15 @@
  "previewed": [
   "E0:20261205:Chelsea:Liverpool",
   "E1:20261205:Middlesbrough:Derby County",
-  "D1:20261205:RB Leipzig:Mainz"
+  "D1:20261205:RB Leipzig:Mainz",
+  "E0:20261205:Man United:Coventry",
+  "E1:20261205:Wolves:Southampton",
+  "E1:20261205:Cardiff:Lincoln",
+  "P1:20261205:Nacional:Benfica"
  ],
  "reported": [
-  "2026-12-03:orta"
+  "2026-12-03:orta",
+  "2026-12-05:value",
+  "2026-12-05:claude"
  ]
 }

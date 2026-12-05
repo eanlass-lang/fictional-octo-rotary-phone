@@ -346,7 +346,7 @@
   "day": "2026-12-05",
   "coupon": "value",
   "total_odds": 2.03,
-  "status": "bekliyor",
+  "status": "kaybetti",
   "picks": [
    {
     "fixture_id": "E0:20261205:Chelsea:Liverpool",
@@ -366,9 +366,12 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kaybetti",
+    "score": "3-0",
+    "return": 0.0
    }
-  ]
+  ],
+  "settled_return": 0.0
  },
  {
   "day": "2026-12-05",
@@ -424,7 +427,7 @@
   "day": "2026-12-05",
   "coupon": "claude",
   "total_odds": 2.09,
-  "status": "bekliyor",
+  "status": "kaybetti",
   "picks": [
    {
     "fixture_id": "E1:20261205:Middlesbrough:Derby County",
@@ -444,7 +447,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "Lider Boro (35 puan) ile son sıradaki Derby (11 puan) karşılaşıyor. Derby 18 maçın 11'ini kaybetti, ligde 3 maçtır kazanamıyor, son maçında gol atamadı ve 6 eksiği var. Lankshear sakatlıktan döndü, son 2 maça ilk 11'de başladı. Risk: Boro geçen hafta Southampton'a 2-0 kaybetti ve hafta içi West Ham maçı var, rotasyon yapabilir.",
-    "result": null
+    "result": "kaybetti",
+    "score": "1-1",
+    "return": 0.0
    },
    {
     "fixture_id": "D1:20261205:Bayer Leverkusen:Borussia Mönchengladbach",
