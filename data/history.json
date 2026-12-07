@@ -540,7 +540,7 @@
   "day": "2026-12-07",
   "coupon": "banko",
   "total_odds": 1.42,
-  "status": "bekliyor",
+  "status": "kazandı",
   "picks": [
    {
     "fixture_id": "SP1:20261207:Sevilla:Malaga",
@@ -560,9 +560,12 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "6-1",
+    "return": 1.42
    }
-  ]
+  ],
+  "settled_odds": 1.42
  },
  {
   "day": "2026-12-07",
@@ -630,7 +633,7 @@
   "day": "2026-12-07",
   "coupon": "korner",
   "total_odds": 1.94,
-  "status": "bekliyor",
+  "status": "kazandı",
   "picks": [
    {
     "scope": "toplam",
@@ -644,7 +647,10 @@
     "home": "Alverca",
     "away": "Moreirense",
     "kickoff": "2026-12-07T20:15:00+00:00",
-    "result": null
+    "result": "kazandı",
+    "score": "4-2",
+    "corners": "0-4",
+    "return": 1.21
    },
    {
     "scope": "toplam",
@@ -658,7 +664,10 @@
     "home": "Sevilla",
     "away": "Malaga",
     "kickoff": "2026-12-07T20:00:00+00:00",
-    "result": null
+    "result": "kazandı",
+    "score": "6-1",
+    "corners": "5-4",
+    "return": 1.26
    },
    {
     "scope": "toplam",
@@ -677,7 +686,8 @@
     "corners": "8-3",
     "return": 1.27
    }
-  ]
+  ],
+  "settled_odds": 1.94
  },
  {
   "day": "2026-12-07",
@@ -725,7 +735,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "Málaga 14 lig maçında hiç kazanamadı (5 puan, son sırada). Deplasmanda 7 maçta 2 beraberlik, 5 yenilgi var; 3 gol atıp 12 gol yedi. Lobete, Rafita ve Ochoa sakat, Dotor şüpheli. Sevilla 5. sırada; Sociedad deplasmanını 4-2, kupa maçını 8-1 kazandı ve Fofana, Vargas, Guridi geri dönüyor. Risk: Sevilla iç sahada az gol atıyor (son 3 iç saha maçı 2-0, 0-0, 1-1) ve averajı sıfır.",
-    "result": null
+    "result": "kazandı",
+    "score": "6-1",
+    "return": 1.45
    },
    {
     "fixture_id": "P1:20261207:Alverca:Moreirense",
@@ -745,7 +757,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "Alverca'nın 6 iç saha lig maçının 4'ünde 2 veya daha az gol çıktı. Son 5 maçta Alverca 3, Moreirense 5 gol attı; ikisi de 3 maçta gol atamadı. Moreirense son iki maçta gol bulamadı. Risk: Sezon genelinde iki takımın maçlarında da 13 maçta 34 gol var (maç başı 2.6), yani değer payı küçük.",
-    "result": null
+    "result": "kaybetti",
+    "score": "4-2",
+    "return": 0.0
    }
   ]
  }
