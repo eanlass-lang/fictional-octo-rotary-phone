@@ -10,7 +10,10 @@
   "T1:20261205:Buyuksehyr:Fenerbahce",
   "D1:20261205:Ein Frankfurt:Werder Bremen",
   "P1:20261205:Sp Braga:Arouca",
-  "I1:20261207:Venezia:Sassuolo"
+  "I1:20261207:Venezia:Sassuolo",
+  "SP1:20261207:Sevilla:Malaga",
+  "SP1:20261207:Sevilla:Málaga",
+  "P1:20261207:Alverca:Moreirense"
  ],
  "reported": [
   "2026-12-03:orta",
@@ -20,6 +23,8 @@
   "2026-12-05:orta",
   "2026-12-05:oyun",
   "2026-12-05:odak",
-  "2026-12-05:banko"
+  "2026-12-05:banko",
+  "2026-12-07:value",
+  "2026-12-07:claude"
  ]
 }

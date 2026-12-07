@@ -596,7 +596,7 @@
   "day": "2026-12-07",
   "coupon": "value",
   "total_odds": 2.17,
-  "status": "bekliyor",
+  "status": "kazandı",
   "picks": [
    {
     "fixture_id": "I1:20261207:Venezia:Sassuolo",
@@ -616,9 +616,12 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "2-1",
+    "return": 2.17
    }
-  ]
+  ],
+  "settled_return": 2.17
  },
  {
   "day": "2026-12-07",
@@ -666,7 +669,10 @@
     "home": "Venezia",
     "away": "Sassuolo",
     "kickoff": "2026-12-07T17:30:00+00:00",
-    "result": null
+    "result": "kazandı",
+    "score": "2-1",
+    "corners": "8-3",
+    "return": 1.27
    }
   ]
  },
@@ -674,7 +680,7 @@
   "day": "2026-12-07",
   "coupon": "claude",
   "total_odds": 4.68,
-  "status": "bekliyor",
+  "status": "kaybetti",
   "picks": [
    {
     "fixture_id": "I1:20261207:Venezia:Sassuolo",
@@ -694,7 +700,9 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "Venezia 13 maçta 8 golle ligin en az gol atan takımı, son iki maçta 0-4 ve 0-0. Sassuolo ligde 3 maçtır gol atamıyor; D'Aversa geldikten sonra savunmayı toparladığı yazılıyor. İki takım da küme düşme hattında, kaybetmemek için oynayacaktır. Risk: Sassuolo 31 golle ligin en çok gol yiyen takımı, kaleci Turati sakat (Muric oynayacak); bir model maç için 2.74 gol beklentisi veriyor.",
-    "result": null
+    "result": "kaybetti",
+    "score": "2-1",
+    "return": 0.0
    },
    {
     "fixture_id": "SP1:20261207:Sevilla:Málaga",
