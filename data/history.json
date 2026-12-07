@@ -568,7 +568,7 @@
   "day": "2026-12-07",
   "coupon": "orta",
   "total_odds": 1.65,
-  "status": "bekliyor",
+  "status": "kazandı",
   "picks": [
    {
     "fixture_id": "I1:20261207:Fiorentina:Cagliari",
@@ -588,9 +588,12 @@
     "missing_home": [],
     "missing_away": [],
     "commentary": "",
-    "result": null
+    "result": "kazandı",
+    "score": "3-1",
+    "return": 1.65
    }
-  ]
+  ],
+  "settled_odds": 1.65
  },
  {
   "day": "2026-12-07",
