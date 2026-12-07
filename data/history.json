@@ -535,5 +535,207 @@
     "return": 0.0
    }
   ]
+ },
+ {
+  "day": "2026-12-07",
+  "coupon": "banko",
+  "total_odds": 1.42,
+  "status": "bekliyor",
+  "picks": [
+   {
+    "fixture_id": "SP1:20261207:Sevilla:Malaga",
+    "kickoff": "2026-12-07T20:00:00+00:00",
+    "league": "La Liga",
+    "home": "Sevilla",
+    "away": "Malaga",
+    "selection": "1",
+    "market": "1X2",
+    "odds": 1.42,
+    "model_prob": 0.6266,
+    "market_prob": 0.6835,
+    "prob": 0.69921684,
+    "edge": -0.0071,
+    "xg_home": 1.97,
+    "xg_away": 0.87,
+    "missing_home": [],
+    "missing_away": [],
+    "commentary": "",
+    "result": null
+   }
+  ]
+ },
+ {
+  "day": "2026-12-07",
+  "coupon": "orta",
+  "total_odds": 1.65,
+  "status": "bekliyor",
+  "picks": [
+   {
+    "fixture_id": "I1:20261207:Fiorentina:Cagliari",
+    "kickoff": "2026-12-07T19:45:00+00:00",
+    "league": "Serie A",
+    "home": "Fiorentina",
+    "away": "Cagliari",
+    "selection": "1",
+    "market": "1X2",
+    "odds": 1.65,
+    "model_prob": 0.4412,
+    "market_prob": 0.5855,
+    "prob": 0.623225502,
+    "edge": 0.0283,
+    "xg_home": 1.37,
+    "xg_away": 1.08,
+    "missing_home": [],
+    "missing_away": [],
+    "commentary": "",
+    "result": null
+   }
+  ]
+ },
+ {
+  "day": "2026-12-07",
+  "coupon": "value",
+  "total_odds": 2.17,
+  "status": "bekliyor",
+  "picks": [
+   {
+    "fixture_id": "I1:20261207:Venezia:Sassuolo",
+    "kickoff": "2026-12-07T17:30:00+00:00",
+    "league": "Serie A",
+    "home": "Venezia",
+    "away": "Sassuolo",
+    "selection": "1",
+    "market": "1X2",
+    "odds": 2.17,
+    "model_prob": 0.3479,
+    "market_prob": 0.4382,
+    "prob": 0.464096815,
+    "edge": 0.0071,
+    "xg_home": 1.28,
+    "xg_away": 1.4,
+    "missing_home": [],
+    "missing_away": [],
+    "commentary": "",
+    "result": null
+   }
+  ]
+ },
+ {
+  "day": "2026-12-07",
+  "coupon": "korner",
+  "total_odds": 1.94,
+  "status": "bekliyor",
+  "picks": [
+   {
+    "scope": "toplam",
+    "line": 11.5,
+    "side": "alt",
+    "selection": "Toplam 11.5 Alt",
+    "prob": 0.8272,
+    "odds": 1.21,
+    "fixture_id": "P1:20261207:Alverca:Moreirense",
+    "league": "Portekiz Ligi",
+    "home": "Alverca",
+    "away": "Moreirense",
+    "kickoff": "2026-12-07T20:15:00+00:00",
+    "result": null
+   },
+   {
+    "scope": "toplam",
+    "line": 11.5,
+    "side": "alt",
+    "selection": "Toplam 11.5 Alt",
+    "prob": 0.7905,
+    "odds": 1.26,
+    "fixture_id": "SP1:20261207:Sevilla:Malaga",
+    "league": "La Liga",
+    "home": "Sevilla",
+    "away": "Malaga",
+    "kickoff": "2026-12-07T20:00:00+00:00",
+    "result": null
+   },
+   {
+    "scope": "toplam",
+    "line": 11.5,
+    "side": "alt",
+    "selection": "Toplam 11.5 Alt",
+    "prob": 0.7878,
+    "odds": 1.27,
+    "fixture_id": "I1:20261207:Venezia:Sassuolo",
+    "league": "Serie A",
+    "home": "Venezia",
+    "away": "Sassuolo",
+    "kickoff": "2026-12-07T17:30:00+00:00",
+    "result": null
+   }
+  ]
+ },
+ {
+  "day": "2026-12-07",
+  "coupon": "claude",
+  "total_odds": 4.68,
+  "status": "bekliyor",
+  "picks": [
+   {
+    "fixture_id": "I1:20261207:Venezia:Sassuolo",
+    "kickoff": "2026-12-07T20:30:00+03:00",
+    "league": "Serie A",
+    "home": "Venezia",
+    "away": "Sassuolo",
+    "selection": "A2.5",
+    "market": "",
+    "odds": 1.91,
+    "model_prob": null,
+    "market_prob": 0.55,
+    "prob": 0.55,
+    "edge": 0.0505,
+    "xg_home": null,
+    "xg_away": null,
+    "missing_home": [],
+    "missing_away": [],
+    "commentary": "Venezia 13 maçta 8 golle ligin en az gol atan takımı, son iki maçta 0-4 ve 0-0. Sassuolo ligde 3 maçtır gol atamıyor; D'Aversa geldikten sonra savunmayı toparladığı yazılıyor. İki takım da küme düşme hattında, kaybetmemek için oynayacaktır. Risk: Sassuolo 31 golle ligin en çok gol yiyen takımı, kaleci Turati sakat (Muric oynayacak); bir model maç için 2.74 gol beklentisi veriyor.",
+    "result": null
+   },
+   {
+    "fixture_id": "SP1:20261207:Sevilla:Málaga",
+    "kickoff": "2026-12-07T23:00:00+03:00",
+    "league": "La Liga",
+    "home": "Sevilla",
+    "away": "Málaga",
+    "selection": "1",
+    "market": "",
+    "odds": 1.45,
+    "model_prob": null,
+    "market_prob": 0.7,
+    "prob": 0.7,
+    "edge": 0.015,
+    "xg_home": null,
+    "xg_away": null,
+    "missing_home": [],
+    "missing_away": [],
+    "commentary": "Málaga 14 lig maçında hiç kazanamadı (5 puan, son sırada). Deplasmanda 7 maçta 2 beraberlik, 5 yenilgi var; 3 gol atıp 12 gol yedi. Lobete, Rafita ve Ochoa sakat, Dotor şüpheli. Sevilla 5. sırada; Sociedad deplasmanını 4-2, kupa maçını 8-1 kazandı ve Fofana, Vargas, Guridi geri dönüyor. Risk: Sevilla iç sahada az gol atıyor (son 3 iç saha maçı 2-0, 0-0, 1-1) ve averajı sıfır.",
+    "result": null
+   },
+   {
+    "fixture_id": "P1:20261207:Alverca:Moreirense",
+    "kickoff": "2026-12-07T23:15:00+03:00",
+    "league": "Liga Portugal",
+    "home": "Alverca",
+    "away": "Moreirense",
+    "selection": "A2.5",
+    "market": "",
+    "odds": 1.69,
+    "model_prob": null,
+    "market_prob": 0.6,
+    "prob": 0.6,
+    "edge": 0.014,
+    "xg_home": null,
+    "xg_away": null,
+    "missing_home": [],
+    "missing_away": [],
+    "commentary": "Alverca'nın 6 iç saha lig maçının 4'ünde 2 veya daha az gol çıktı. Son 5 maçta Alverca 3, Moreirense 5 gol attı; ikisi de 3 maçta gol atamadı. Moreirense son iki maçta gol bulamadı. Risk: Sezon genelinde iki takımın maçlarında da 13 maçta 34 gol var (maç başı 2.6), yani değer payı küçük.",
+    "result": null
+   }
+  ]
  }
 ]

@@ -795,5 +795,203 @@
   "paper": null,
   "cost_usd": 0.1625,
   "result": null
+ },
+ {
+  "day": "2026-12-07",
+  "fixture_id": "T1:20261207:Kasimpasa:Goztep",
+  "league": "Süper Lig",
+  "home": "Kasimpasa",
+  "away": "Goztep",
+  "kickoff": "2026-12-07T17:00:00+00:00",
+  "odds": {
+   "1": 2.49,
+   "X": 3.35,
+   "2": 2.58,
+   "Ü2.5": 1.74,
+   "A2.5": 1.99
+  },
+  "market": {
+   "1": 0.3721,
+   "X": 0.2698,
+   "2": 0.3581,
+   "Ü2.5": 0.5375,
+   "A2.5": 0.4625
+  },
+  "claude": {
+   "1": 0.36,
+   "X": 0.28,
+   "2": 0.36,
+   "Ü2.5": 0.51,
+   "A2.5": 0.49
+  },
+  "confidence": "düşük",
+  "news": [
+   "Bu maça dair güncel kadro haberi bulunamadı (arama limiti aşıldı)",
+   "Bulunan tek sakat/cezalı haberi önceki sezona ait"
+  ],
+  "summary": "Güncel sakatlık ya da kadro bilgisi bulunamadığı için piyasaya yakın kaldım. Göztepe'nin savunması sağlam olduğundan beraberlik ve 2.5 alt tarafına hafif kaydırdım.",
+  "paper": null,
+  "cost_usd": 0.2202,
+  "result": null
+ },
+ {
+  "day": "2026-12-07",
+  "fixture_id": "I1:20261207:Venezia:Sassuolo",
+  "league": "Serie A",
+  "home": "Venezia",
+  "away": "Sassuolo",
+  "kickoff": "2026-12-07T17:30:00+00:00",
+  "odds": {
+   "1": 2.17,
+   "X": 3.44,
+   "2": 3.16,
+   "Ü2.5": 1.73,
+   "A2.5": 2.03
+  },
+  "market": {
+   "1": 0.4382,
+   "X": 0.2682,
+   "2": 0.2936,
+   "Ü2.5": 0.5443,
+   "A2.5": 0.4557
+  },
+  "claude": {
+   "1": 0.43,
+   "X": 0.28,
+   "2": 0.29,
+   "Ü2.5": 0.51,
+   "A2.5": 0.49
+  },
+  "confidence": "düşük",
+  "news": [
+   "Venezia 7 puanla son sırada, Sassuolo 9 puanla 18.: düşme hattında doğrudan rakip maçı",
+   "Venezia ligin en kötü hücumu (13 maçta 8 gol), Sassuolo ligin en kötü savunması (31 gol yedi) ve son 3 maçta gol atamadı",
+   "Sassuolo'da yeni hoca D'Aversa var, takım son 10 resmi maçta kazanamadı; Kupa'da dinlendirilen as oyuncular geri dönüyor",
+   "Venezia'da Moreno sakatlık nedeniyle şüpheli, yerine Bella-Kotchap oynayabilir"
+  ],
+  "summary": "Piyasa iki takımın durumunu büyük ölçüde fiyatlamış, o yüzden 1X2'de piyasaya yakın kaldım; düşme hattındaki gerginlik yüzünden beraberliğe biraz daha ağırlık verdim. Venezia'nın çok zayıf hücumu ve Sassuolo'nun gol kısırlığı nedeniyle 2.5 üst olasılığını hafifçe düşürdüm.",
+  "paper": null,
+  "cost_usd": 0.2384,
+  "result": null
+ },
+ {
+  "day": "2026-12-07",
+  "fixture_id": "I1:20261207:Fiorentina:Cagliari",
+  "league": "Serie A",
+  "home": "Fiorentina",
+  "away": "Cagliari",
+  "kickoff": "2026-12-07T19:45:00+00:00",
+  "odds": {
+   "1": 1.65,
+   "X": 3.96,
+   "2": 4.85,
+   "Ü2.5": 1.68,
+   "A2.5": 2.1
+  },
+  "market": {
+   "1": 0.5855,
+   "X": 0.2296,
+   "2": 0.1849,
+   "Ü2.5": 0.5617,
+   "A2.5": 0.4383
+  },
+  "claude": {
+   "1": 0.54,
+   "X": 0.25,
+   "2": 0.21,
+   "Ü2.5": 0.55,
+   "A2.5": 0.45
+  },
+  "confidence": "düşük",
+  "news": [
+   "Fiorentina bu sezon Franchi'de henüz lig maçı kazanamadı, Vanoli bu maçta görevini kurtarmaya çalışıyor",
+   "Fiorentina bu sezon hiç gol yemeden maç bitiremedi; De Gea hafif sakatlıktan dönüyor",
+   "Fiorentina'da Parisi, Pongracic, Viery ve Sottil sakat; Cagliari'de Kofler yok",
+   "Fiorentina, Udinese'ye 3-0 yenilerek geliyor"
+  ],
+  "summary": "Fiorentina krizde ve iç sahada hâlâ galibiyeti yok, buna rağmen piyasa onları açık favori görüyor; bu yüzden olasılıkları biraz beraberlik ve deplasman lehine kaydırdım. Fiorentina'nın her maç gol yemesi üst ihtimalini destekliyor ama tablo genel olarak piyasaya yakın.",
+  "paper": null,
+  "cost_usd": 0.1544,
+  "result": null
+ },
+ {
+  "day": "2026-12-07",
+  "fixture_id": "SP1:20261207:Sevilla:Malaga",
+  "league": "La Liga",
+  "home": "Sevilla",
+  "away": "Malaga",
+  "kickoff": "2026-12-07T20:00:00+00:00",
+  "odds": {
+   "1": 1.42,
+   "X": 4.51,
+   "2": 6.98,
+   "Ü2.5": 1.75,
+   "A2.5": 2.01
+  },
+  "market": {
+   "1": 0.6835,
+   "X": 0.1951,
+   "2": 0.1214,
+   "Ü2.5": 0.5383,
+   "A2.5": 0.4617
+  },
+  "claude": {
+   "1": 0.69,
+   "X": 0.19,
+   "2": 0.12,
+   "Ü2.5": 0.53,
+   "A2.5": 0.47
+  },
+  "confidence": "düşük",
+  "news": [
+   "Málaga ligin son sırasında ve bu sezon ligde henüz hiç kazanamadı",
+   "Sevilla iyi bir seride, García Plaza 25 kişilik kadro açıkladı",
+   "Sevilla'da Carmona, Alfon, Sierra sakat; Marcao şüpheli",
+   "Málaga'da Lobete, Rafa Garrido ve Aarón Ochoa sakat, Dotor şüpheli"
+  ],
+  "summary": "Formda olan Sevilla, ligde hiç galibiyeti olmayan son sıradaki Málaga'yı ağırlıyor; bilinen sakatlıklar piyasaya zaten yansımış durumda. Piyasadan sapmamı gerektirecek yeni bir bilgi bulamadığım için tahminimi piyasaya yakın tuttum.",
+  "paper": null,
+  "cost_usd": 0.2839,
+  "result": null
+ },
+ {
+  "day": "2026-12-07",
+  "fixture_id": "P1:20261207:Alverca:Moreirense",
+  "league": "Portekiz Ligi",
+  "home": "Alverca",
+  "away": "Moreirense",
+  "kickoff": "2026-12-07T20:15:00+00:00",
+  "odds": {
+   "1": 1.91,
+   "X": 3.34,
+   "2": 3.89,
+   "Ü2.5": 2.01,
+   "A2.5": 1.73
+  },
+  "market": {
+   "1": 0.4973,
+   "X": 0.272,
+   "2": 0.2307,
+   "Ü2.5": 0.4582,
+   "A2.5": 0.5418
+  },
+  "claude": {
+   "1": 0.48,
+   "X": 0.28,
+   "2": 0.24,
+   "Ü2.5": 0.45,
+   "A2.5": 0.55
+  },
+  "confidence": "düşük",
+  "news": [
+   "Alverca'da çok sayıda sakat var: Touaizi, Meupiyou, Zé Rafael, Sabit Abdulai, Jhonatan",
+   "Rayan Lucas dönebilir, Chissumba ilk 11'e dönmesi bekleniyor",
+   "Moreirense'de Kiko Bondoso ve Francisco Domingues sakat, João Veloso döndü",
+   "İki takım arasında ligde 1 puan fark var"
+  ],
+  "summary": "Alverca'nın sakat listesi uzun ama bu durum biliniyor ve büyük ihtimalle oranlara yansımış durumda; Moreirense'nin de önemli eksikleri var. Piyasaya yakın kalıp ev sahibinin olasılığını çok az düşürdüm.",
+  "paper": null,
+  "cost_usd": 0.1465,
+  "result": null
  }
 ]
