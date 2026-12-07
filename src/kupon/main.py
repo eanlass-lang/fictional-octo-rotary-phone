@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -100,16 +101,23 @@ def main() -> None:
         msgs.append(telegram.format_corner_message(
             day, corner_picks, corner_preds, {p.fixture_id: p.kickoff for p in picks},
             tracker.summary(coupons=("korner",))))
+    # Claude bölümleri ek özellik: hata verirlerse normal kupon mesajları yine gönderilir
     if cfg.get("claude_coupon", {}).get("enabled"):
         print("Claude'un kuponu")
-        cmsg = claude_coupon.run(cfg, day)
-        if cmsg:
-            msgs.insert(0, cmsg)
+        try:
+            cmsg = claude_coupon.run(cfg, day)
+            if cmsg:
+                msgs.insert(0, cmsg)
+        except Exception:
+            traceback.print_exc()
     if fixtures and cfg.get("analyst", {}).get("enabled"):
         print("Claude yorumcu (deneme)")
-        new = analyst.run(cfg, day, fixtures, odds)
-        if new:
-            msgs.append(telegram.format_analyst(day, new, analyst.stats(), strat.get("stake_tl", 1000)))
+        try:
+            new = analyst.run(cfg, day, fixtures, odds)
+            if new:
+                msgs.append(telegram.format_analyst(day, new, analyst.stats(), strat.get("stake_tl", 1000)))
+        except Exception:
+            traceback.print_exc()
     for msg in msgs:
         if args.no_send:
             print(msg + "\n")

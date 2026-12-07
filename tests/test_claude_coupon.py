@@ -78,3 +78,14 @@ def test_line_selections():
     assert tracker.pick_won("Ü3.5", 2, 2) and not tracker.pick_won("Ü3.5", 2, 1)
     assert tracker.pick_won("A1.5", 1, 0) and tracker.pick_won("Ü2.5", 2, 1)
     assert cc.LABEL["Ü3.5"] == "3.5 Üst" and cc.LABEL["A2.5"] == "2.5 Alt"
+
+
+def test_espn_odds_tolerates_bad_data():
+    from kupon import espn
+    assert espn._odds({"odds": [None]}) == {}
+    assert espn._odds({"odds": None}) == {}
+    assert espn._odds({"odds": [{"moneyline": {"home": None, "away": {"close": None}}, "total": None}]}) == {}
+    ok = {"odds": [{"moneyline": {"home": {"close": {"odds": "+150"}}, "draw": {"close": {"odds": "+220"}},
+                                  "away": {"close": {"odds": "-120"}}}, "overUnder": 2.5,
+                    "total": {"over": {"close": {"odds": "-110"}}, "under": {"close": {"odds": "-110"}}}}]}
+    assert espn._odds(ok) == {"1": 2.5, "X": 3.2, "2": 1.83, "Ü2.5": 1.91, "A2.5": 1.91}

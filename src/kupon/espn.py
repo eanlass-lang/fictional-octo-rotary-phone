@@ -187,8 +187,18 @@ def _dec(american: str | None) -> float | None:
 
 
 def _odds(comp: dict) -> dict:
+    """ESPN oran bloğu; eksik/bozuk veride ne varsa onu döndürür, asla hata vermez."""
+    try:
+        return _parse_odds(comp)
+    except (AttributeError, TypeError, KeyError, IndexError, ValueError):
+        return {}
+
+
+def _parse_odds(comp: dict) -> dict:
     out = {}
-    for o in comp.get("odds", [])[:1]:
+    for o in (comp.get("odds") or [])[:1]:
+        if not isinstance(o, dict):
+            continue
         ml = o.get("moneyline") or {}
         for side, key in (("home", "1"), ("draw", "X"), ("away", "2")):
             v = _dec(((ml.get(side) or {}).get("close") or {}).get("odds"))
