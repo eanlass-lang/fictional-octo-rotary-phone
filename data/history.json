@@ -56,7 +56,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "3-1",
-    "return": 1.29
+    "return": 1.29,
+    "closing_odds": 1.37
    },
    {
     "fixture_id": "D1:20261205:RB Leipzig:Mainz",
@@ -78,7 +79,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "1-3",
-    "return": 1.3
+    "return": 1.3,
+    "closing_odds": 1.47
    },
    {
     "fixture_id": "T1:20261205:Buyuksehyr:Fenerbahce",
@@ -100,7 +102,8 @@
     "commentary": "",
     "result": "kaybetti",
     "score": "2-2",
-    "return": 0.0
+    "return": 0.0,
+    "closing_odds": 1.64
    },
    {
     "fixture_id": "D1:20261205:Ein Frankfurt:Werder Bremen",
@@ -122,7 +125,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "2-1",
-    "return": 1.41
+    "return": 1.41,
+    "closing_odds": 1.4
    }
   ],
   "settled_return": 4.0
@@ -153,7 +157,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "3-1",
-    "return": 1.29
+    "return": 1.29,
+    "closing_odds": 1.37
    },
    {
     "fixture_id": "D1:20261205:RB Leipzig:Mainz",
@@ -175,7 +180,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "1-3",
-    "return": 1.3
+    "return": 1.3,
+    "closing_odds": 1.47
    },
    {
     "fixture_id": "T1:20261205:Buyuksehyr:Fenerbahce",
@@ -197,7 +203,8 @@
     "commentary": "",
     "result": "kaybetti",
     "score": "2-2",
-    "return": 0.0
+    "return": 0.0,
+    "closing_odds": 1.64
    },
    {
     "fixture_id": "D1:20261205:Ein Frankfurt:Werder Bremen",
@@ -219,7 +226,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "2-1",
-    "return": 1.41
+    "return": 1.41,
+    "closing_odds": 1.4
    }
   ],
   "settled_return": 4.0
@@ -250,7 +258,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "2-1",
-    "return": 1.25
+    "return": 1.25,
+    "closing_odds": 1.21
    },
    {
     "fixture_id": "D1:20261205:Leverkusen:M'gladbach",
@@ -272,7 +281,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "3-1",
-    "return": 1.29
+    "return": 1.29,
+    "closing_odds": 1.37
    },
    {
     "fixture_id": "F1:20261205:Lens:Le Havre",
@@ -294,7 +304,8 @@
     "commentary": "",
     "result": "kaybetti",
     "score": "0-1",
-    "return": 0.0
+    "return": 0.0,
+    "closing_odds": 1.36
    }
   ]
  },
@@ -324,7 +335,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "3-1",
-    "return": 1.52
+    "return": 1.52,
+    "closing_odds": 1.6
    },
    {
     "fixture_id": "E1:20261205:Wolves:Southampton",
@@ -346,7 +358,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "4-1",
-    "return": 1.81
+    "return": 1.81,
+    "closing_odds": 1.72
    },
    {
     "fixture_id": "T1:20261205:Buyuksehyr:Fenerbahce",
@@ -368,7 +381,8 @@
     "commentary": "",
     "result": "kaybetti",
     "score": "2-2",
-    "return": 0.0
+    "return": 0.0,
+    "closing_odds": 1.64
    }
   ]
  },
@@ -398,7 +412,8 @@
     "commentary": "",
     "result": "kaybetti",
     "score": "3-0",
-    "return": 0.0
+    "return": 0.0,
+    "closing_odds": 2.01
    }
   ],
   "settled_return": 0.0
@@ -562,7 +577,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "6-1",
-    "return": 1.42
+    "return": 1.42,
+    "closing_odds": 1.43
    }
   ],
   "settled_odds": 1.42
@@ -593,7 +609,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "3-1",
-    "return": 1.65
+    "return": 1.65,
+    "closing_odds": 1.69
    }
   ],
   "settled_odds": 1.65
@@ -624,7 +641,8 @@
     "commentary": "",
     "result": "kazandı",
     "score": "2-1",
-    "return": 2.17
+    "return": 2.17,
+    "closing_odds": 2.23
    }
   ],
   "settled_return": 2.17
@@ -715,7 +733,8 @@
     "commentary": "Venezia 13 maçta 8 golle ligin en az gol atan takımı, son iki maçta 0-4 ve 0-0. Sassuolo ligde 3 maçtır gol atamıyor; D'Aversa geldikten sonra savunmayı toparladığı yazılıyor. İki takım da küme düşme hattında, kaybetmemek için oynayacaktır. Risk: Sassuolo 31 golle ligin en çok gol yiyen takımı, kaleci Turati sakat (Muric oynayacak); bir model maç için 2.74 gol beklentisi veriyor.",
     "result": "kaybetti",
     "score": "2-1",
-    "return": 0.0
+    "return": 0.0,
+    "closing_odds": 1.91
    },
    {
     "fixture_id": "SP1:20261207:Sevilla:Málaga",
@@ -759,7 +778,8 @@
     "commentary": "Alverca'nın 6 iç saha lig maçının 4'ünde 2 veya daha az gol çıktı. Son 5 maçta Alverca 3, Moreirense 5 gol attı; ikisi de 3 maçta gol atamadı. Moreirense son iki maçta gol bulamadı. Risk: Sezon genelinde iki takımın maçlarında da 13 maçta 34 gol var (maç başı 2.6), yani değer payı küçük.",
     "result": "kaybetti",
     "score": "4-2",
-    "return": 0.0
+    "return": 0.0,
+    "closing_odds": 1.62
    }
   ]
  }

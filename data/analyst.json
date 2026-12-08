@@ -37,7 +37,18 @@
   "summary": "Gaziantep'te birkaç eksik oyuncu var, Konyaspor da formda. Bu yüzden ev sahibine hafif bir artı verdim ama piyasanın bu bilgileri büyük ölçüde fiyatladığını düşünüyorum ve tahminim piyasaya yakın.",
   "paper": null,
   "cost_usd": 0.2642,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "A2.5"
+  },
+  "score": "2-0",
+  "closing": {
+   "1": 0.5087,
+   "X": 0.2629,
+   "2": 0.2284,
+   "Ü2.5": 0.494,
+   "A2.5": 0.506
+  }
  },
  {
   "day": "2026-12-05",
@@ -77,7 +88,18 @@
   "summary": "Amedspor formda ve iç sahada; Alanyaspor'un savunma eksikleri ve kötü gidişi piyasanın ev sahibi favoriliğini destekliyor. Piyasa bunları büyük ölçüde fiyatlamış olduğundan tahminim piyasaya çok yakın.",
   "paper": null,
   "cost_usd": 0.1589,
-  "result": null
+  "result": {
+   "1x2": "X",
+   "ou": "A2.5"
+  },
+  "score": "1-1",
+  "closing": {
+   "1": 0.6178,
+   "X": 0.2145,
+   "2": 0.1677,
+   "Ü2.5": 0.5761,
+   "A2.5": 0.4239
+  }
  },
  {
   "day": "2026-12-05",
@@ -117,7 +139,18 @@
   "summary": "Köln'ün savunmadaki uzun sakatlık listesi ve kupadaki 2-5'lik yenilgisi ev sahibine küçük bir avantaj veriyor. Ancak bu bilgilerin büyük kısmı piyasada zaten fiyatlanmış durumda, bu yüzden tahmin piyasaya yakın kaldı.",
   "paper": null,
   "cost_usd": 0.1581,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "A2.5"
+  },
+  "score": "2-0",
+  "closing": {
+   "1": 0.4911,
+   "X": 0.2347,
+   "2": 0.2742,
+   "Ü2.5": 0.6616,
+   "A2.5": 0.3384
+  }
  },
  {
   "day": "2026-12-05",
@@ -156,7 +189,18 @@
   "summary": "Hoffenheim savunmasındaki büyük eksikler ve kötü form Freiburg'u biraz daha favori yapıyor. Ancak bu bilgiler büyük ölçüde fiyatlanmış durumda, bu yüzden piyasadan sadece hafif ayrıldım.",
   "paper": null,
   "cost_usd": 0.1646,
-  "result": null
+  "result": {
+   "1x2": "X",
+   "ou": "A2.5"
+  },
+  "score": "1-1",
+  "closing": {
+   "1": 0.5249,
+   "X": 0.2323,
+   "2": 0.2428,
+   "Ü2.5": 0.642,
+   "A2.5": 0.358
+  }
  },
  {
   "day": "2026-12-05",
@@ -196,7 +240,18 @@
   "summary": "Gladbach'ın eksikleri ve zayıf savunması Leverkusen'i net favori yapıyor, ancak ev sahibinin iç sahadaki kötü formu ve rotasyon ihtimali piyasadan hafifçe aşağı inmeyi haklı kılıyor. Gol beklentisi yüksek, piyasaya yakın kalındı.",
   "paper": null,
   "cost_usd": 0.2218,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "3-1",
+  "closing": {
+   "1": 0.7113,
+   "X": 0.1545,
+   "2": 0.1342,
+   "Ü2.5": 0.7772,
+   "A2.5": 0.2228
+  }
  },
  {
   "day": "2026-12-05",
@@ -235,7 +290,18 @@
   "summary": "Leipzig iç sahada kusursuz ve hücumda ligin en iyisi, Mainz ise savunmada zorlanıyor ve Kohr ile Potulski'den yoksun. Bu bilgiler zaten fiyatlanmış göründüğü için piyasaya yakın kalıyorum.",
   "paper": null,
   "cost_usd": 0.1519,
-  "result": null
+  "result": {
+   "1x2": "2",
+   "ou": "Ü2.5"
+  },
+  "score": "1-3",
+  "closing": {
+   "1": 0.5643,
+   "X": 0.2203,
+   "2": 0.2153,
+   "Ü2.5": 0.6521,
+   "A2.5": 0.3479
+  }
  },
  {
   "day": "2026-12-05",
@@ -275,7 +341,18 @@
   "summary": "İki tarafta da sakatlıklar var ve piyasa bunları büyük ölçüde fiyatlamış durumda. Düşük skorlu maç beklentisi nedeniyle beraberliği ve 2.5 altını hafifçe yukarı çektim.",
   "paper": null,
   "cost_usd": 0.1529,
-  "result": null
+  "result": {
+   "1x2": "2",
+   "ou": "Ü2.5"
+  },
+  "score": "1-2",
+  "closing": {
+   "1": 0.4048,
+   "X": 0.2729,
+   "2": 0.3222,
+   "Ü2.5": 0.528,
+   "A2.5": 0.472
+  }
  },
  {
   "day": "2026-12-05",
@@ -314,7 +391,18 @@
   "summary": "Başakşehir'in savunma merkezindeki eksikler Fenerbahçe'yi ve gollü bir maçı hafifçe destekliyor. Eksikler büyük ölçüde fiyatlanmış olduğundan piyasaya yakın kalındı.",
   "paper": null,
   "cost_usd": 0.1514,
-  "result": null
+  "result": {
+   "1x2": "X",
+   "ou": "Ü2.5"
+  },
+  "score": "2-2",
+  "closing": {
+   "1": 0.2028,
+   "X": 0.2135,
+   "2": 0.5836,
+   "Ü2.5": 0.6585,
+   "A2.5": 0.3415
+  }
  },
  {
   "day": "2026-12-05",
@@ -354,7 +442,18 @@
   "summary": "İki takımın da kadro eksikleri var (Bremen'de çok sayıda sakat, Frankfurt'ta Doan yok). Bunlar biliniyor ve büyük ölçüde fiyatlanmış durumda, bu yüzden piyasaya yakın kaldım.",
   "paper": null,
   "cost_usd": 0.2134,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "2-1",
+  "closing": {
+   "1": 0.4757,
+   "X": 0.2382,
+   "2": 0.2862,
+   "Ü2.5": 0.6864,
+   "A2.5": 0.3136
+  }
  },
  {
   "day": "2026-12-05",
@@ -394,7 +493,18 @@
   "summary": "Sakatlıklar ve formla ilgili bilgiler herkesin bildiği şeyler, piyasa bunları zaten fiyatlamış görünüyor. Kısa dinlenme süresinden doğan rotasyon iki takım için de geçerli, bu yüzden piyasaya yakın kaldım.",
   "paper": null,
   "cost_usd": 0.1869,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "3-0",
+  "closing": {
+   "1": 0.279,
+   "X": 0.2434,
+   "2": 0.4776,
+   "Ü2.5": 0.6413,
+   "A2.5": 0.3587
+  }
  },
  {
   "day": "2026-12-05",
@@ -434,7 +544,18 @@
   "summary": "Bolton'ın evdeki zayıf formu ve Blackburn'ün daha iyi lig sıralaması nedeniyle olasılıkları hafifçe deplasman lehine kaydırdım. İki takımın da çok gollü maçlar oynaması 2.5 üstü biraz destekliyor.",
   "paper": null,
   "cost_usd": 0.1784,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "3-1",
+  "closing": {
+   "1": 0.4381,
+   "X": 0.2601,
+   "2": 0.3017,
+   "Ü2.5": 0.5689,
+   "A2.5": 0.4311
+  }
  },
  {
   "day": "2026-12-05",
@@ -473,7 +594,18 @@
   "summary": "Bristol'ün savunmadaki eksikleri ve kötü formu Swansea'yi hafif öne çıkarıyor. Ancak piyasa bunu büyük ölçüde fiyatlamış durumda; yeni teknik direktörün etkisi de belirsiz olduğundan piyasadan sadece biraz sapıyorum.",
   "paper": null,
   "cost_usd": 0.2633,
-  "result": null
+  "result": {
+   "1x2": "2",
+   "ou": "Ü2.5"
+  },
+  "score": "2-4",
+  "closing": {
+   "1": 0.3519,
+   "X": 0.2739,
+   "2": 0.3742,
+   "Ü2.5": 0.4985,
+   "A2.5": 0.5015
+  }
  },
  {
   "day": "2026-12-05",
@@ -513,7 +645,18 @@
   "summary": "Lider ile sonuncunun karşılaşmasında piyasanın ağır ev sahibi favoriliği bulunan bilgilerle uyumlu. Piyasadan sapmayı gerektiren yeni bir bilgi bulamadım.",
   "paper": null,
   "cost_usd": 0.1164,
-  "result": null
+  "result": {
+   "1x2": "X",
+   "ou": "A2.5"
+  },
+  "score": "1-1",
+  "closing": {
+   "1": 0.7713,
+   "X": 0.1457,
+   "2": 0.083,
+   "Ü2.5": 0.6604,
+   "A2.5": 0.3396
+  }
  },
  {
   "day": "2026-12-05",
@@ -554,10 +697,23 @@
    "selection": "A2.5",
    "odds": 1.96,
    "ev": 0.0388,
-   "prob": 0.53
+   "prob": 0.53,
+   "won": false,
+   "return": 0.0
   },
   "cost_usd": 0.1258,
-  "result": null
+  "result": {
+   "1x2": "2",
+   "ou": "Ü2.5"
+  },
+  "score": "1-2",
+  "closing": {
+   "1": 0.3005,
+   "X": 0.269,
+   "2": 0.4305,
+   "Ü2.5": 0.5284,
+   "A2.5": 0.4716
+  }
  },
  {
   "day": "2026-12-05",
@@ -597,7 +753,18 @@
   "summary": "Racing evinde güçlü ama savunması çok gol yiyor, Dépor ise kötü formda; piyasayı kaymaya zorlayacak yeni bir bilgi yok. Racing'in yediği gol sayısı yüzünden 2.5 üst tarafı hafif destekleniyor.",
   "paper": null,
   "cost_usd": 0.1485,
-  "result": null
+  "result": {
+   "1x2": "2",
+   "ou": "Ü2.5"
+  },
+  "score": "1-2",
+  "closing": {
+   "1": 0.4057,
+   "X": 0.2524,
+   "2": 0.3419,
+   "Ü2.5": 0.6332,
+   "A2.5": 0.3668
+  }
  },
  {
   "day": "2026-12-05",
@@ -637,7 +804,18 @@
   "summary": "Como'nun eksikleri bilinen haberler ve piyasa bunları büyük ölçüde fiyatlamış durumda. Kupa maçının yorgunluğu ve derbi havası nedeniyle tahmini piyasaya göre ev sahibi ve beraberlik yönüne çok az kaydırdım.",
   "paper": null,
   "cost_usd": 0.1529,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "A2.5"
+  },
+  "score": "2-0",
+  "closing": {
+   "1": 0.1333,
+   "X": 0.1907,
+   "2": 0.676,
+   "Ü2.5": 0.6212,
+   "A2.5": 0.3788
+  }
  },
  {
   "day": "2026-12-05",
@@ -676,7 +854,18 @@
   "summary": "Sakatlıklar iki taraf için de dengeli görünüyor ve piyasa bunları büyük olasılıkla fiyatlamış durumda. Somut yeni bir bilgi olmadığından tahmin piyasa olasılıklarına yakın tutuldu.",
   "paper": null,
   "cost_usd": 0.2262,
-  "result": null
+  "result": {
+   "1x2": "X",
+   "ou": "Ü2.5"
+  },
+  "score": "3-3",
+  "closing": {
+   "1": 0.6196,
+   "X": 0.2111,
+   "2": 0.1693,
+   "Ü2.5": 0.6309,
+   "A2.5": 0.3691
+  }
  },
  {
   "day": "2026-12-05",
@@ -715,7 +904,18 @@
   "summary": "Hull'un eksik listesi kalabalık ve golcüsü cezalı, Bournemouth ise önemli oyuncularını geri alıyor; ancak bu bilgiler büyük ölçüde fiyatlanmış görünüyor. Piyasaya çok yakın, hafif ev sahibi eğilimli tahmin.",
   "paper": null,
   "cost_usd": 0.1344,
-  "result": null
+  "result": {
+   "1x2": "2",
+   "ou": "A2.5"
+  },
+  "score": "0-2",
+  "closing": {
+   "1": 0.7277,
+   "X": 0.1752,
+   "2": 0.0971,
+   "Ü2.5": 0.5545,
+   "A2.5": 0.4455
+  }
  },
  {
   "day": "2026-12-05",
@@ -755,7 +955,18 @@
   "summary": "Leeds'in kadrosu neredeyse tam, Ipswich ise formsuz ve savunmada zorlanıyor. Bu durum piyasaya zaten yansımış, bu yüzden tahmin piyasaya yakın tutuldu.",
   "paper": null,
   "cost_usd": 0.1199,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "2-1",
+  "closing": {
+   "1": 0.6861,
+   "X": 0.1931,
+   "2": 0.1208,
+   "Ü2.5": 0.5412,
+   "A2.5": 0.4588
+  }
  },
  {
   "day": "2026-12-05",
@@ -794,7 +1005,18 @@
   "summary": "United'ın kötü gidişi ve sakatlıkları piyasada büyük ölçüde fiyatlanmış durumda, Coventry'nin deplasmandaki gol sıkıntısı ise bunu kısmen dengeliyor. Bu yüzden piyasaya yakın kaldım ve Coventry tarafına çok az kaydırdım.",
   "paper": null,
   "cost_usd": 0.1625,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "3-1",
+  "closing": {
+   "1": 0.6058,
+   "X": 0.2164,
+   "2": 0.1778,
+   "Ü2.5": 0.6372,
+   "A2.5": 0.3628
+  }
  },
  {
   "day": "2026-12-07",
@@ -832,7 +1054,18 @@
   "summary": "Güncel sakatlık ya da kadro bilgisi bulunamadığı için piyasaya yakın kaldım. Göztepe'nin savunması sağlam olduğundan beraberlik ve 2.5 alt tarafına hafif kaydırdım.",
   "paper": null,
   "cost_usd": 0.2202,
-  "result": null
+  "result": {
+   "1x2": "X",
+   "ou": "A2.5"
+  },
+  "score": "1-1",
+  "closing": {
+   "1": 0.3465,
+   "X": 0.2766,
+   "2": 0.3769,
+   "Ü2.5": 0.5164,
+   "A2.5": 0.4836
+  }
  },
  {
   "day": "2026-12-07",
@@ -872,7 +1105,18 @@
   "summary": "Piyasa iki takımın durumunu büyük ölçüde fiyatlamış, o yüzden 1X2'de piyasaya yakın kaldım; düşme hattındaki gerginlik yüzünden beraberliğe biraz daha ağırlık verdim. Venezia'nın çok zayıf hücumu ve Sassuolo'nun gol kısırlığı nedeniyle 2.5 üst olasılığını hafifçe düşürdüm.",
   "paper": null,
   "cost_usd": 0.2384,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "2-1",
+  "closing": {
+   "1": 0.4276,
+   "X": 0.2797,
+   "2": 0.2927,
+   "Ü2.5": 0.5119,
+   "A2.5": 0.4881
+  }
  },
  {
   "day": "2026-12-07",
@@ -912,7 +1156,18 @@
   "summary": "Fiorentina krizde ve iç sahada hâlâ galibiyeti yok, buna rağmen piyasa onları açık favori görüyor; bu yüzden olasılıkları biraz beraberlik ve deplasman lehine kaydırdım. Fiorentina'nın her maç gol yemesi üst ihtimalini destekliyor ama tablo genel olarak piyasaya yakın.",
   "paper": null,
   "cost_usd": 0.1544,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "3-1",
+  "closing": {
+   "1": 0.5716,
+   "X": 0.2451,
+   "2": 0.1834,
+   "Ü2.5": 0.5044,
+   "A2.5": 0.4956
+  }
  },
  {
   "day": "2026-12-07",
@@ -952,7 +1207,18 @@
   "summary": "Formda olan Sevilla, ligde hiç galibiyeti olmayan son sıradaki Málaga'yı ağırlıyor; bilinen sakatlıklar piyasaya zaten yansımış durumda. Piyasadan sapmamı gerektirecek yeni bir bilgi bulamadığım için tahminimi piyasaya yakın tuttum.",
   "paper": null,
   "cost_usd": 0.2839,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "6-1",
+  "closing": {
+   "1": 0.6802,
+   "X": 0.1897,
+   "2": 0.1301,
+   "Ü2.5": 0.5953,
+   "A2.5": 0.4047
+  }
  },
  {
   "day": "2026-12-07",
@@ -992,6 +1258,17 @@
   "summary": "Alverca'nın sakat listesi uzun ama bu durum biliniyor ve büyük ihtimalle oranlara yansımış durumda; Moreirense'nin de önemli eksikleri var. Piyasaya yakın kalıp ev sahibinin olasılığını çok az düşürdüm.",
   "paper": null,
   "cost_usd": 0.1465,
-  "result": null
+  "result": {
+   "1x2": "1",
+   "ou": "Ü2.5"
+  },
+  "score": "4-2",
+  "closing": {
+   "1": 0.4699,
+   "X": 0.2876,
+   "2": 0.2425,
+   "Ü2.5": 0.4156,
+   "A2.5": 0.5844
+  }
  }
 ]
